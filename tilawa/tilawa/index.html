@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تقييم التلاوة</title>
+<style>
+:root{--g:#0f5132;--g2:#198754;--bg:#f4f7f3;--card:#fff;--t:#1b2a22;--r:#c0392b;--m:#6b7a70}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,"Segoe UI",Tahoma,sans-serif;background:var(--bg);color:var(--t);line-height:1.7}
+header{background:var(--g);color:#fff;padding:16px;text-align:center}
+header h1{margin:0;font-size:22px}
+main{max-width:720px;margin:0 auto;padding:12px}
+.card{background:var(--card);border-radius:14px;padding:14px;margin:12px 0;box-shadow:0 1px 4px #0001}
+h2{margin:0 0 8px;font-size:18px;color:var(--g)}
+label{display:block;font-size:14px;color:var(--m);margin-top:6px}
+select,input,textarea{width:100%;padding:10px;border:1px solid #cfd8d2;border-radius:10px;font-size:16px;font-family:inherit;background:#fff}
+.row{display:flex;gap:8px}.row>*{flex:1}
+button{background:var(--g2);color:#fff;border:0;border-radius:12px;padding:12px 16px;font-size:17px;font-family:inherit;cursor:pointer;margin-top:10px}
+button.stop{background:var(--r)}button.alt{background:#e5ece7;color:var(--g)}
+button:disabled{opacity:.5}
+#ayat{font-family:"Amiri Quran","Amiri",serif;font-size:28px;line-height:2.3;text-align:justify}
+.w{padding:0 3px;border-radius:6px}.ok{background:#d4f0dc;color:#0b5a2b}.bad{background:#fbd5d0;color:#8e1d12}
+.score{font-size:40px;font-weight:700;text-align:center;color:var(--g)}
+.muted{color:var(--m);font-size:14px}
+.verdict{font-size:18px;font-weight:600;padding:10px;border-radius:10px;background:#eef6f0;margin-top:8px}
+canvas{width:100%;height:180px}
+.warn{background:#fff6dd;border:1px solid #ecd58a;border-radius:10px;padding:10px;font-size:14px}
+li{margin:6px 0}a{color:var(--g2)}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:6px;border-bottom:1px solid #e6ece8;text-align:center}
+</style>
+</head>
+<body>
+<header><h1>تقييم التلاوة</h1><div class="muted" style="color:#d6eadc">اقرأ، اسمع نفسك، وتابع تطورك كل يوم</div></header>
+<main>
+
+<div class="card warn" id="support"></div>
+
+<div class="card">
+<h2>١) اختار الآيات</h2>
+<label>السورة</label><select id="sura"></select>
+<div class="row"><div><label>من آية</label><input type="number" id="from" min="1" value="1"></div><div><label>إلى آية</label><input type="number" id="to" min="1" value="1"></div></div>
+<button class="alt" id="load">اعرض الآيات</button>
+<div id="ayat" style="margin-top:10px"></div>
+</div>
+
+<div class="card">
+<h2>٢) اقرأ</h2>
+<p class="muted">اقرأ الآيات المعروضة بصوت واضح. التطبيق بيسمعك ويقارن الكلمات بنص المصحف، وبيسجل صوتك عشان تسمعه بعد كده.</p>
+<button id="rec">ابدأ القراءة</button>
+<button class="alt" id="clear" style="display:none">امسح النتيجة</button>
+<div id="heard" class="muted" style="margin-top:8px"></div>
+<audio id="play" controls style="width:100%;margin-top:8px;display:none"></audio>
+</div>
+
+<div class="card" id="resCard" style="display:none">
+<h2>٣) النتيجة</h2>
+<div class="score" id="score"></div>
+<div class="muted" style="text-align:center" id="detail"></div>
+<label>ملاحظات سمعتها في صوتك (اختياري). مثال: فين انقطع النفس؟ فين ضعف الصوت؟ المدود متساوية؟</label>
+<textarea id="note" rows="2"></textarea>
+<button id="save">احفظ في سجل النهاردة</button>
+</div>
+
+<div class="card">
+<h2>تطورك</h2>
+<div class="verdict" id="verdict">لسه مفيش بيانات. احفظ أول قراءة.</div>
+<canvas id="chart" width="680" height="180"></canvas>
+<table id="log"></table>
+<div class="row"><button class="alt" id="exp">نسخة احتياطية</button><button class="alt" id="imp">استرجاع</button></div>
+<input type="file" id="file" accept="application/json" style="display:none">
+<p class="muted">المقارنة بين متوسط النهاردة ومتوسط آخر ٧ أيام قبله. الدرجة بتتأثر بصعوبة الآيات ووضوح الصوت والضوضاء، فاقرأ نفس المقطع كذا يوم عشان المقارنة تبقى عادلة.</p>
+</div>
+
+<div class="card warn">
+<b>مهم تعرفه:</b> التطبيق بيتأكد من الكلمات بس عن طريق التعرف على الكلام في المتصفح، وده تقريبي. <b>مش بيحكم</b> على المدود والغنة ومخارج الحروف وجمال الصوت. ده محتاج مقرئ أو معلم مجاز يسمعك. اعتبر الدرجة مؤشر للمتابعة، مش شهادة.
+</div>
+
+<div class="card">
+<h2>طرق التحسين من أهل الشأن</h2>
+<p class="muted">دي خلاصة من مصادر منشورة لمعلمي قرآن ومقرئين. كل نقطة ليها مصدرها. اقرأ المصدر نفسه قبل ما تعتمد عليها.</p>
+<ul>
+<li><b>الأساس قبل الصوت:</b> اتأكد من صحة المخارج والمدود (الطبيعي حركتان) والغنة والوقف والابتداء قبل ما تشتغل على النغمة. <a href="https://quranweblearning.com/quran-recitation-improve-voice/" target="_blank" rel="noopener">أكاديمية قرآن ويب</a></li>
+<li><b>سجّل نفسك واسمع بعد ساعة:</b> سجّل سورة قصيرة كل أسبوع، واسمعها بعد ساعة، واكتب ٣ ملاحظات: فين انقطع النفس؟ فين ضعف الصوت؟ هل المدود متساوية؟ وقارن بالتسجيل القديم. <a href="https://quranweblearning.com/quran-recitation-improve-voice/" target="_blank" rel="noopener">أكاديمية قرآن ويب</a></li>
+<li><b>تمرين النفس:</b> شهيق هادي من الأنف ويطلع البطن مش الكتفين، وزفير بطيء بصوت «سسس»، ٥ مرات، وزوّد طول الزفير شوية كل يوم. <a href="https://quranweblearning.com/quran-recitation-improve-voice/" target="_blank" rel="noopener">أكاديمية قرآن ويب</a></li>
+<li><b>الإحماء:</b> همهمة خفيفة بالفم مقفول دقيقة، وبعدين اقرأ سورة قصيرة بصوت واطي قبل ما ترفع صوتك. متبدأش من أعلى طبقة. <a href="https://quranweblearning.com/quran-recitation-improve-voice/" target="_blank" rel="noopener">أكاديمية قرآن ويب</a></li>
+<li><b>الاستماع والتقليد:</b> اختار شيخ مقرئ متقن وصوته قريب من طبقة صوتك، واسمع له يوميًا وقلده، وبعدها اقرأ لوحدك، وقارن كل قراءة بالتانية. <a href="https://darelhilal.com/News/953158.aspx" target="_blank" rel="noopener">دار الهلال</a></li>
+<li><b>اقرأ قدام ناس:</b> القراءة قدام الأهل أو الأصحاب بتشيل الرهبة. <a href="https://darelhilal.com/News/953158.aspx" target="_blank" rel="noopener">دار الهلال</a></li>
+<li><b>العناية بالصوت:</b> ماء كفاية، نوم كفاية، متزعقش قبل القراءة، ووقف لو حسيت بحرقة في الحلق. لو البحة كملت كام يوم روح لدكتور. <a href="https://quranweblearning.com/quran-recitation-improve-voice/" target="_blank" rel="noopener">أكاديمية قرآن ويب</a></li>
+<li><b>المعلم:</b> المعلم بيسمع اللي مش بتسمعه في نفسك. لو ممكن اقرأ على معلم مجاز مرة في الأسبوع.</li>
+</ul>
+<p class="muted">ملحوظة: أكاديمية قرآن ويب جهة تعليمية تجارية، ومقالها للمعلومة بس، مش إعلان لخدماتها.</p>
+</div>
+
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const API='https://api.alquran.cloud/v1';
+let suras=[],ref=[],refWords=[],heard='',recog=null,mr=null,chunks=[],stream=null,running=false,last=null;
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+$('support').textContent=SR?'جاهز. اسمح للمتصفح باستخدام الميكروفون لما يسأل. الأفضل Chrome على الأندرويد.':'المتصفح ده مش بيدعم التعرف على الكلام. افتح الموقع من Chrome على الأندرويد.';
+if(SR)$('support').style.background='#eef6f0',$('support').style.borderColor='#bcd9c6';
+
+function norm(s){return s.replace(/[\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/[^\u0621-\u064A\s]/g,' ').replace(/\s+/g,' ').trim()}
+function lev(a,b){const m=a.length,n=b.length;if(!m)return n;if(!n)return m;let p=Array.from({length:n+1},(_,i)=>i);for(let i=1;i<=m;i++){let c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[n]}
+function sim(a,b){return 1-lev(a,b)/Math.max(a.length,b.length,1)}
+
+async function init(){
+ try{let c=localStorage.getItem('suras');if(c)suras=JSON.parse(c);else{const r=await fetch(API+'/surah');suras=(await r.json()).data;localStorage.setItem('suras',JSON.stringify(suras))}}catch(e){$('support').textContent='محتاج إنترنت أول مرة عشان أحمل أسماء السور.';return}
+ $('sura').innerHTML=suras.map(s=>`<option value="${s.number}">${s.number} - ${s.name.replace('سُورَةُ ','')}</option>`).join('');
+ $('sura').value=1;setTo();draw();
+}
+function setTo(){const s=suras[$('sura').value-1];$('from').value=1;$('to').value=Math.min(s.numberOfAyahs,3);$('from').max=$('to').max=s.numberOfAyahs}
+$('sura').onchange=setTo;
+
+async function getAyat(n){
+ const k='sura'+n;let c=localStorage.getItem(k);
+ if(c)return JSON.parse(c);
+ const r=await fetch(`${API}/surah/${n}/quran-simple`);const j=await r.json();
+ const a=j.data.ayahs.map(x=>x.text.replace(/^\uFEFF/,''));localStorage.setItem(k,JSON.stringify(a));return a;
+}
+$('load').onclick=async()=>{
+ const n=+$('sura').value;let f=+$('from').value,t=+$('to').value;
+ if(f>t)[f,t]=[t,f];
+ $('ayat').textContent='...';
+ try{const all=await getAyat(n);ref=all.slice(f-1,t)}catch(e){$('ayat').textContent='محتاج إنترنت.';return}
+ // drop basmala glued into first ayah of non-Fatiha suras
+ if(n!==1&&n!==9&&f===1&&ref[0]){const b='بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ';ref[0]=ref[0].replace(/^بِسْمِ[^ ]* [^ ]* [^ ]* [^ ]* ?/,m=>norm(m)==='بسم الله الرحمن الرحيم'?'':m)||ref[0]}
+ refWords=ref.join(' ').split(/\s+/).filter(w=>norm(w));
+ renderWords(null);resetRun();
+};
+function renderWords(res){
+ $('ayat').innerHTML=refWords.map((w,i)=>`<span class="w ${res?(res[i]?'ok':'bad'):''}">${w}</span>`).join(' ');
+}
+function resetRun(){heard='';$('heard').textContent='';$('resCard').style.display='none';$('play').style.display='none';$('clear').style.display='none';last=null}
+$('clear').onclick=()=>{resetRun();renderWords(null)};
+
+function align(){
+ const R=refWords.map(w=>norm(w)),H=norm(heard).split(' ').filter(Boolean);
+ const m=R.length,n=H.length;
+ // DP: maximize matches, similarity>=0.7 counts
+ const S=(i,j)=>{const s=sim(R[i],H[j]);return s>=0.7?s:-1};
+ const d=Array.from({length:m+1},()=>new Float32Array(n+1));
+ for(let i=1;i<=m;i++)for(let j=1;j<=n;j++){let v=Math.max(d[i-1][j],d[i][j-1]);const s=S(i-1,j-1);if(s>0)v=Math.max(v,d[i-1][j-1]+s);d[i][j]=v}
+ const res=new Array(m).fill(false);let i=m,j=n;
+ while(i>0&&j>0){const s=S(i-1,j-1);if(s>0&&Math.abs(d[i][j]-(d[i-1][j-1]+s))<1e-4){res[i-1]=true;i--;j--}else if(d[i-1][j]>=d[i][j-1])i--;else j--}
+ return res;
+}
+function finish(){
+ if(!refWords.length)return;
+ const res=align(),ok=res.filter(Boolean).length,score=Math.round(ok/refWords.length*100);
+ renderWords(res);
+ $('resCard').style.display='block';$('score').textContent=score+'%';
+ $('detail').textContent=`${ok} كلمة صح من ${refWords.length}`;
+ $('clear').style.display='inline-block';
+ last={score,ok,total:refWords.length,sura:+$('sura').value,from:+$('from').value,to:+$('to').value};
+}
+
+$('rec').onclick=async()=>{
+ if(running){stopRun();return}
+ if(!refWords.length){alert('اعرض الآيات الأول');return}
+ if(!SR){alert('المتصفح مش بيدعم التعرف على الكلام');return}
+ resetRun();renderWords(null);heard='';
+ chunks=[];
+ try{stream=await navigator.mediaDevices.getUserMedia({audio:true});mr=new MediaRecorder(stream);mr.ondataavailable=e=>chunks.push(e.data);mr.onstop=()=>{const b=new Blob(chunks,{type:mr.mimeType});$('play').src=URL.createObjectURL(b);$('play').style.display='block'};mr.start()}catch(e){mr=null}
+ recog=new SR();recog.lang='ar-SA';recog.continuous=true;recog.interimResults=true;
+ let finalT='';
+ recog.onresult=e=>{let interim='';for(let i=e.resultIndex;i<e.results.length;i++){const t=e.results[i][0].transcript;if(e.results[i].isFinal)finalT+=' '+t;else interim+=' '+t}heard=finalT+' '+interim;$('heard').textContent='سمعت: '+heard.trim()};
+ recog.onerror=e=>{if(e.error==='not-allowed')alert('لازم تسمح بالميكروفون');};
+ recog.onend=()=>{if(running)try{recog.start()}catch(_){}};
+ running=true;$('rec').textContent='خلصت القراءة';$('rec').className='stop';
+ try{recog.start()}catch(e){}
+};
+function stopRun(){
+ running=false;$('rec').textContent='ابدأ القراءة';$('rec').className='';
+ try{recog.onend=null;recog.stop()}catch(_){}
+ try{if(mr&&mr.state!=='inactive')mr.stop()}catch(_){}
+ if(stream)stream.getTracks().forEach(t=>t.stop());
+ setTimeout(finish,600);
+}
+
+// log
+const key='tilawa-log';
+const load=()=>{try{return JSON.parse(localStorage.getItem(key)||'[]')}catch(e){return[]}};
+const day=d=>{const x=new Date(d);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
+$('save').onclick=()=>{
+ if(!last)return;const l=load();l.push({...last,note:$('note').value.trim(),t:Date.now(),day:day(Date.now())});
+ localStorage.setItem(key,JSON.stringify(l));$('note').value='';$('save').textContent='اتحفظ ✓';setTimeout(()=>$('save').textContent='احفظ في سجل النهاردة',1500);draw();
+};
+function byDay(){const m={};load().forEach(e=>{(m[e.day]=m[e.day]||[]).push(e.score)});return Object.keys(m).sort().map(d=>({d,avg:m[d].reduce((a,b)=>a+b,0)/m[d].length,n:m[d].length}))}
+function draw(){
+ const D=byDay(),v=$('verdict');
+ if(!D.length){v.textContent='لسه مفيش بيانات. احفظ أول قراءة.'}
+ else{
+  const today=D[D.length-1],prev=D.slice(-8,-1);
+  if(!prev.length)v.textContent=`أول يوم: متوسطك ${Math.round(today.avg)}%. ارجع بكرة نقارن.`;
+  else{const pa=prev.reduce((a,b)=>a+b.avg,0)/prev.length,df=today.avg-pa;
+   v.textContent=df>=3?`بتتحسن ✓ آخر يوم ${Math.round(today.avg)}% ومتوسط الأيام اللي قبله ${Math.round(pa)}%`:df<=-3?`النهاردة أقل شوية: ${Math.round(today.avg)}% ومتوسط الأيام اللي قبله ${Math.round(pa)}%. غالبًا عادي، جرب تراجع التسجيل.`:`ثابت تقريبًا: ${Math.round(today.avg)}% ومتوسط الأيام اللي قبله ${Math.round(pa)}%`}
+ }
+ const c=$('chart'),x=c.getContext('2d');x.clearRect(0,0,c.width,c.height);
+ const P=D.slice(-14);x.strokeStyle='#d5ddd7';x.fillStyle='#6b7a70';x.font='12px sans-serif';
+ [0,50,100].forEach(y=>{const py=160-y*1.4;x.beginPath();x.moveTo(30,py);x.lineTo(670,py);x.stroke();x.fillText(y,2,py+4)});
+ if(P.length){x.strokeStyle='#198754';x.lineWidth=3;x.beginPath();P.forEach((p,i)=>{const px=P.length>1?40+i*(620/(P.length-1)):350,py=160-p.avg*1.4;i?x.lineTo(px,py):x.moveTo(px,py)});x.stroke();x.fillStyle='#0f5132';P.forEach((p,i)=>{const px=P.length>1?40+i*(620/(P.length-1)):350,py=160-p.avg*1.4;x.beginPath();x.arc(px,py,4,0,7);x.fill();x.fillStyle='#6b7a70';x.fillText(p.d.slice(5),px-14,176);x.fillStyle='#0f5132'})}
+ const L=load().slice(-8).reverse();
+ $('log').innerHTML=L.length?'<tr><th>اليوم</th><th>السورة</th><th>الآيات</th><th>الدرجة</th><th>ملاحظة</th></tr>'+L.map(e=>`<tr><td>${e.day.slice(5)}</td><td>${suras[e.sura-1]?suras[e.sura-1].name.replace('سُورَةُ ',''):e.sura}</td><td>${e.from}-${e.to}</td><td>${e.score}%</td><td>${(e.note||'').replace(/</g,'&lt;')}</td></tr>`).join(''):'';
+}
+$('exp').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(load())],{type:'application/json'}));a.download='tilawa-backup.json';a.click()};
+$('imp').onclick=()=>$('file').click();
+$('file').onchange=async e=>{try{const j=JSON.parse(await e.target.files[0].text());if(Array.isArray(j)){localStorage.setItem(key,JSON.stringify(j));draw()}}catch(_){alert('الملف مش سليم')}};
+init();
+</script>
+</body>
+</html>
