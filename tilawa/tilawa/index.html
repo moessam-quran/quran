@@ -46,7 +46,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:6px;borde
 
 <div class="card">
 <h2>٢) اقرأ</h2>
-<p class="muted">اقرأ الآيات المعروضة بصوت واضح. التطبيق بيسمعك ويقارن الكلمات بنص المصحف، وبيسجل صوتك عشان تسمعه بعد كده.</p>
+<p class="muted">اقرأ الآيات المعروضة بصوت واضح. التطبيق بيسمعك ويقارن الكلمات بنص المصحف، وبيعرضلك الكلام اللي سمعه عشان تتأكد.</p>
 <button id="rec">ابدأ القراءة</button>
 <button class="alt" id="clear" style="display:none">امسح النتيجة</button>
 <div id="heard" class="muted" style="margin-top:8px"></div>
@@ -96,7 +96,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:6px;borde
 <script>
 const $=id=>document.getElementById(id);
 const API='https://api.alquran.cloud/v1';
-let suras=[],ref=[],refWords=[],heard='',recog=null,mr=null,chunks=[],stream=null,running=false,last=null;
+let errs='',suras=[],ref=[],refWords=[],heard='',recog=null,mr=null,chunks=[],stream=null,running=false,last=null;
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 $('support').textContent=SR?'جاهز. اسمح للمتصفح باستخدام الميكروفون لما يسأل. الأفضل Chrome على الأندرويد.':'المتصفح ده مش بيدعم التعرف على الكلام. افتح الموقع من Chrome على الأندرويد.';
 if(SR)$('support').style.background='#eef6f0',$('support').style.borderColor='#bcd9c6';
@@ -148,6 +148,7 @@ function align(){
 }
 function finish(){
  if(!refWords.length)return;
+ if(!norm(heard)){$('resCard').style.display='none';$('heard').textContent='ما سمعتش صوت. '+(errs?'(خطأ: '+errs+') ':'')+'اتأكد إن المايك مسموح وإنك بتقرأ بصوت واضح، وجرب تاني.';$('clear').style.display='inline-block';return}
  const res=align(),ok=res.filter(Boolean).length,score=Math.round(ok/refWords.length*100);
  renderWords(res);
  $('resCard').style.display='block';$('score').textContent=score+'%';
@@ -161,12 +162,10 @@ $('rec').onclick=async()=>{
  if(!refWords.length){alert('اعرض الآيات الأول');return}
  if(!SR){alert('المتصفح مش بيدعم التعرف على الكلام');return}
  resetRun();renderWords(null);heard='';
- chunks=[];
- try{stream=await navigator.mediaDevices.getUserMedia({audio:true});mr=new MediaRecorder(stream);mr.ondataavailable=e=>chunks.push(e.data);mr.onstop=()=>{const b=new Blob(chunks,{type:mr.mimeType});$('play').src=URL.createObjectURL(b);$('play').style.display='block'};mr.start()}catch(e){mr=null}
  recog=new SR();recog.lang='ar-SA';recog.continuous=true;recog.interimResults=true;
- let finalT='';
+ let finalT='';errs='';
  recog.onresult=e=>{let interim='';for(let i=e.resultIndex;i<e.results.length;i++){const t=e.results[i][0].transcript;if(e.results[i].isFinal)finalT+=' '+t;else interim+=' '+t}heard=finalT+' '+interim;$('heard').textContent='سمعت: '+heard.trim()};
- recog.onerror=e=>{if(e.error==='not-allowed')alert('لازم تسمح بالميكروفون');};
+ recog.onerror=e=>{errs=e.error;if(e.error==='not-allowed'||e.error==='service-not-allowed')alert('لازم تسمح للمتصفح بالميكروفون من إعدادات الموقع');$('heard').textContent='خطأ في التعرف: '+e.error};
  recog.onend=()=>{if(running)try{recog.start()}catch(_){}};
  running=true;$('rec').textContent='خلصت القراءة';$('rec').className='stop';
  try{recog.start()}catch(e){}
@@ -174,9 +173,7 @@ $('rec').onclick=async()=>{
 function stopRun(){
  running=false;$('rec').textContent='ابدأ القراءة';$('rec').className='';
  try{recog.onend=null;recog.stop()}catch(_){}
- try{if(mr&&mr.state!=='inactive')mr.stop()}catch(_){}
- if(stream)stream.getTracks().forEach(t=>t.stop());
- setTimeout(finish,600);
+ setTimeout(finish,1500);
 }
 
 // log
