@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f6b4f">
+<title>تدريبات العطف والبدل — تانية بكالوريا</title>
+<style>
+  :root{
+    --bg:#f4efe4; --card:#fffdf8; --ink:#23201a; --muted:#6b6459;
+    --accent:#0f6b4f; --accent-soft:#e9f4ee; --amber:#b4562a;
+    --ok:#1f7a4d; --ok-soft:#e6f5ec; --bad:#b3352f; --bad-soft:#fbeae8;
+    --line:#e2d9c6; --shadow:0 1px 2px rgba(35,32,26,.06),0 8px 24px rgba(35,32,26,.06);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0;overflow-x:hidden}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:"Noto Naskh Arabic","Scheherazade New","Traditional Arabic","Amiri","Times New Roman",serif;
+    font-size:18px; line-height:1.9;
+    padding:16px 14px 40px;
+  }
+  .wrap{max-width:640px;margin:0 auto}
+  header{text-align:center;padding:6px 0 14px}
+  h1{font-size:1.6rem;margin:0 0 4px;letter-spacing:0;font-weight:700}
+  .sub{margin:0;color:var(--muted);font-size:.92rem}
+  .hud{margin:6px 0 14px}
+  .hud-row{display:flex;justify-content:space-between;align-items:baseline;font-size:.88rem;color:var(--muted);margin-bottom:6px}
+  .hud-row b{color:var(--ink);font-weight:700}
+  .bar{height:12px;background:#e8e0cf;border-radius:99px;overflow:hidden;display:flex;direction:ltr}
+  .bar span{display:block;height:100%;width:0;transition:width .28s ease}
+  #barOk{background:var(--ok)}
+  #barBad{background:#d9695f}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:18px;
+    padding:18px 16px;box-shadow:var(--shadow);
+  }
+  .kind{
+    display:inline-block;font-size:.78rem;line-height:1.6;padding:2px 10px;border-radius:99px;
+    background:var(--accent-soft);color:var(--accent);font-weight:700;margin-bottom:10px;
+  }
+  .qtext{font-size:1.22rem;line-height:2;margin:0 0 16px;font-weight:600}
+  .hl{background:#fff3cf;border-bottom:2px dotted var(--amber);padding:0 3px;border-radius:4px;font-weight:700}
+  .opts{display:flex;flex-direction:column;gap:10px;margin-bottom:16px}
+  .opt{
+    font-family:inherit;font-size:1.06rem;line-height:1.9;text-align:right;color:var(--ink);
+    background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;
+    cursor:pointer;transition:background .15s,border-color .15s,transform .06s;
+    display:flex;gap:10px;align-items:flex-start;min-height:52px;
+  }
+  .opt:active{transform:scale(.995)}
+  .opt .mark{flex:0 0 auto;width:24px;height:24px;border-radius:50%;border:1.5px solid #cfc5ae;
+    display:flex;align-items:center;justify-content:center;font-size:.8rem;color:var(--muted);margin-top:5px}
+  .opt.sel{border-color:var(--accent);background:var(--accent-soft)}
+  .opt.sel .mark{border-color:var(--accent);background:var(--accent);color:#fff}
+  .opt.ok{border-color:var(--ok);background:var(--ok-soft)}
+  .opt.ok .mark{border-color:var(--ok);background:var(--ok);color:#fff}
+  .opt.bad{border-color:var(--bad);background:var(--bad-soft)}
+  .opt.bad .mark{border-color:var(--bad);background:var(--bad);color:#fff}
+  .opt.locked{cursor:default}
+  .explain{
+    background:#f7f3e8;border-right:4px solid var(--accent);border-radius:10px;
+    padding:10px 12px;font-size:1rem;line-height:1.95;margin-bottom:16px;
+  }
+  .explain .verdict{font-weight:700;display:block;margin-bottom:2px}
+  .explain.good .verdict{color:var(--ok)}
+  .explain.bad .verdict{color:var(--bad)}
+  .btn{
+    font-family:inherit;font-size:1.1rem;font-weight:700;width:100%;padding:14px;border:0;border-radius:14px;
+    background:var(--accent);color:#fff;cursor:pointer;transition:opacity .15s,background .15s;
+  }
+  .btn[disabled]{background:#cfc7b5;color:#fffdf8;cursor:not-allowed}
+  .btn.ghost{background:#fff;color:var(--accent);border:1.5px solid var(--accent)}
+  details.rules{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 0 16px}
+  details.rules summary{cursor:pointer;font-weight:700;color:var(--accent);font-size:1rem;list-style:none}
+  details.rules summary::-webkit-details-marker{display:none}
+  details.rules summary::before{content:"▾ ";color:var(--muted)}
+  details.rules[open] summary::before{content:"▴ "}
+  details.rules .body{margin-top:10px;font-size:.98rem}
+  table{width:100%;border-collapse:collapse;margin:8px 0 4px;font-size:.95rem}
+  th,td{border:1px solid var(--line);padding:6px 8px;text-align:right}
+  th{background:#f2ecdd;font-weight:700}
+  .rules h3{font-size:1rem;margin:14px 0 4px;color:var(--accent)}
+  .rules ul{margin:4px 0;padding-inline-start:20px}
+  .rules li{margin-bottom:2px}
+  #result{text-align:center}
+  .score-circle{
+    width:150px;height:150px;border-radius:50%;margin:8px auto 14px;
+    display:flex;align-items:center;justify-content:center;
+    background:conic-gradient(var(--ok) calc(var(--p)*1%),#e8e0cf 0);
+    position:relative;
+  }
+  .score-circle::after{content:"";position:absolute;inset:12px;background:var(--card);border-radius:50%}
+  .score-circle span{position:relative;font-size:1.9rem;font-weight:700;color:var(--ink)}
+  #result h2{margin:0 0 4px;font-size:1.35rem}
+  #resultLine{margin:0 0 18px;color:var(--muted);font-size:1rem}
+  .wrongbox{text-align:right;margin:0 0 18px}
+  .wrongbox h3{font-size:1.02rem;margin:0 0 8px;color:var(--amber)}
+  .wq{background:#faf6ec;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:10px;font-size:.97rem;line-height:1.85}
+  .wq .qt{font-weight:700;display:block;margin-bottom:2px}
+  .wq .ca{color:var(--ok);font-weight:700}
+  .wq .wy{color:var(--muted);display:block;margin-top:2px}
+  .btnrow{display:flex;flex-direction:column;gap:10px}
+  .fine{text-align:center;color:var(--muted);font-size:.82rem;margin-top:18px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>العطف والبدل</h1>
+    <p class="sub">تدريبات تفاعلية · تانية بكالوريا · اختار الإجابة ثم اضغط «تحقّق»</p>
+  </header>
+
+  <details class="rules">
+    <summary>راجع القاعدة قبل ما تبدأ</summary>
+    <div class="body">
+      <h3>حروف العطف ومعانيها</h3>
+      <table>
+        <tr><th>الحرف</th><th>معناه</th></tr>
+        <tr><td>الواو</td><td>مطلق الجمع (بلا ترتيب ولا تعقيب)</td></tr>
+        <tr><td>الفاء</td><td>الترتيب مع التعقيب</td></tr>
+        <tr><td>ثم</td><td>الترتيب مع التراخي</td></tr>
+        <tr><td>أو</td><td>التخيير أو الإباحة أو الشك</td></tr>
+        <tr><td>أم</td><td>طلب التعيين بعد همزة الاستفهام</td></tr>
+        <tr><td>بل</td><td>الإضراب</td></tr>
+        <tr><td>لكنْ</td><td>الاستدراك</td></tr>
+        <tr><td>حتى</td><td>الغاية</td></tr>
+        <tr><td>لا</td><td>النفي</td></tr>
+      </table>
+      <h3>أنواع البدل</h3>
+      <ul>
+        <li><b>بدل مطابق (بدل كل من كل):</b> يكون البدل هو المبدل منه في المعنى. مثال: حضر المديرُ محمدٌ.</li>
+        <li><b>بدل بعض من كل:</b> يكون البدل جزءًا من المبدل منه. مثال: قرأتُ الكتابَ نصفَه.</li>
+        <li><b>بدل الاشتمال:</b> يدل على معنى يشتمل عليه المبدل منه وليس جزءًا منه. مثال: أعجبني الطالبُ خُلُقُه.</li>
+      </ul>
+      <h3>ثلاث قواعد ما تتنسيش</h3>
+      <ul>
+        <li>البدل تابع، فَيَأْخُذ إعراب المبدل منه.</li>
+        <li>بدل بعض من كل وبدل الاشتمال لازم فيهم ضمير يعود على المبدل منه.</li>
+        <li>حروف العطف تشرك المعطوف مع المعطوف عليه في الحكم والإعراب.</li>
+      </ul>
+    </div>
+  </details>
+
+  <div class="hud">
+    <div class="hud-row">
+      <span id="qcount">السؤال ١ من ١</span>
+      <span id="scoreTxt"><b>٠</b> صح</span>
+    </div>
+    <div class="bar"><span id="barOk"></span><span id="barBad"></span></div>
+  </div>
+
+  <section id="quiz">
+    <div class="card">
+      <div class="kind" id="kind"></div>
+      <p class="qtext" id="qtext"></p>
+      <div class="opts" id="opts"></div>
+      <div class="explain" id="explain" hidden></div>
+      <button class="btn" id="action" disabled>تحقّق</button>
+    </div>
+  </section>
+
+  <section id="result" hidden>
+    <div class="card">
+      <div class="score-circle" id="circle"><span id="pct">٠٪</span></div>
+      <h2 id="resultTitle"></h2>
+      <p id="resultLine"></p>
+      <div class="wrongbox" id="wrongbox"></div>
+      <div class="btnrow">
+        <button class="btn" id="retryBtn">أعد الأسئلة اللي غلطت فيها</button>
+        <button class="btn ghost" id="restartBtn">ابدأ من جديد</button>
+      </div>
+    </div>
+  </section>
+
+  <p class="fine">بيتصحح لوحده · مفيش وقت ومفيش نت</p>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var AR = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+  function ar(n){ return String(n).replace(/[0-9]/g, function(d){ return AR[+d]; }); }
+
+  var QUESTIONS = [
+    /* ---------- البدل ---------- */
+    {kind:"البدل", q:"في جملة «حضر المديرُ محمدٌ» ما نوع البدل في [[محمدٌ]]؟",
+     o:["بدل مطابق (بدل كل من كل)","بدل بعض من كل","بدل اشتمال","ليس بدلًا بل نعت"],
+     a:0, why:"«محمدٌ» هو المقصود بالحكم، وهو نفس «المدير» في المعنى، فيُعرب بدلًا مطابقًا (بدل كل من كل) مرفوعًا."},
+
+    {kind:"البدل", q:"في جملة «قرأتُ الكتابَ نصفَه» ما نوع البدل في [[نصفَه]]؟",
+     o:["بدل بعض من كل","بدل مطابق (بدل كل من كل)","بدل اشتمال","بدل غلط"],
+     a:0, why:"النصف جزء من الكتاب، وفيه ضمير (الهاء) يعود على المبدل منه، فهو بدل بعض من كل."},
+
+    {kind:"البدل", q:"في جملة «أعجبني الطالبُ خُلُقُه» ما نوع البدل في [[خُلُقُه]]؟",
+     o:["بدل اشتمال","بدل بعض من كل","بدل مطابق (بدل كل من كل)","لا بدل في الجملة"],
+     a:0, why:"الخُلُق ليس جزءًا ماديًا من الطالب، لكن الطالب يشتمل عليه ويدل عليه، وفيه ضمير يعود على المبدل منه، فهو بدل اشتمال."},
+
+    {kind:"البدل", q:"في جملة «زرتُ المدينةَ أسواقَها» ما المبدل منه؟",
+     o:["المدينةَ","أسواقَها","الهاء","لا مبدل منه في الجملة"],
+     a:0, why:"المبدل منه هو «المدينةَ»، و«أسواقَها» بدل بعض من كل منصوب، والهاء ضمير في محل جر مضاف إليه."},
+
+    {kind:"البدل", q:"أي الجمل الآتية فيها بدل مطابق (بدل كل من كل)؟",
+     o:["حضر المديرُ محمدٌ.","قرأتُ الكتابَ نصفَه.","أعجبني الطالبُ خُلُقُه.","زرتُ المدينةَ أسواقَها."],
+     a:0, why:"«محمدٌ» هو «المدير» نفسه في المعنى، فهو بدل مطابق. أما الباقي فبدل بعض من كل أو بدل اشتمال."},
+
+    {kind:"البدل", q:"أي الجمل الآتية فيها بدل اشتمال؟",
+     o:["أعجبني الطالبُ خُلُقُه.","قرأتُ الكتابَ نصفَه.","زرتُ المدينةَ أسواقَها.","حضر المديرُ محمدٌ."],
+     a:0, why:"بدل الاشتمال يدل على معنى يشتمل عليه المبدل منه وليس جزءًا منه، كالخُلُق بالنسبة للطالب."},
+
+    {kind:"البدل", q:"أي الجمل الآتية فيها بدل بعض من كل؟",
+     o:["قرأتُ الكتابَ نصفَه.","حضر المديرُ محمدٌ.","أعجبني الطالبُ خُلُقُه.","جاء عليٌّ ومحمدٌ."],
+     a:0, why:"«نصفَه» جزء من الكتاب، وفيه ضمير يعود على المبدل منه، فهو بدل بعض من كل. والجملة الأخيرة فيها عطف لا بدل."},
+
+    {kind:"صح أم خطأ", q:"البدل يتبع المبدل منه في الإعراب: رفعًا ونصبًا وجرًّا.", o:["صح","خطأ"], a:0,
+     why:"البدل تابع، فيأخذ إعراب المبدل منه: إن كان المبدل منه مرفوعًا رُفع البدل، وإن كان منصوبًا نُصب، وإن كان مجرورًا جُرّ."},
+
+    {kind:"صح أم خطأ", q:"بدل بعض من كل وبدل الاشتمال لا بد فيهما من ضمير يعود على المبدل منه.", o:["صح","خطأ"], a:0,
+     why:"هذان النوعان يحتاجان ضميرًا يربط البدل بالمبدل منه، مثل الهاء في «نصفَه» و«خُلُقُه»."},
+
+    {kind:"صح أم خطأ", q:"«محمدٌ» في «حضر المديرُ محمدٌ» بدل اشتمال.", o:["صح","خطأ"], a:1,
+     why:"«محمدٌ» هو «المدير» نفسه في المعنى، فهو بدل مطابق (بدل كل من كل)، وليس بدل اشتمال."},
+
+    /* ---------- الإعراب ---------- */
+    {kind:"الإعراب", q:"أعرب [[نصفَه]] في «قرأتُ الكتابَ نصفَه».",
+     o:["بدل منصوب بالفتحة، وهو مضاف، والهاء ضمير في محل جر مضاف إليه",
+        "مفعول به ثانٍ منصوب بالفتحة",
+        "بدل مرفوع بالضمة، والهاء في محل رفع",
+        "نائب عن المفعول المطلق منصوب"],
+     a:0, why:"البدل يتبع المبدل منه «الكتابَ» في النصب، وهو مضاف، والهاء ضمير متصل في محل جر مضاف إليه يعود على المبدل منه."},
+
+    {kind:"الإعراب", q:"أعرب [[خُلُقُه]] في «أعجبني الطالبُ خُلُقُه».",
+     o:["بدل مرفوع بالضمة، وهو مضاف، والهاء في محل جر مضاف إليه",
+        "مفعول به منصوب بالفتحة",
+        "فاعل مرفوع بالضمة، والهاء في محل جر",
+        "بدل منصوب بالفتحة"],
+     a:0, why:"المبدل منه «الطالبُ» فاعل مرفوع، فيتبعه البدل في الرفع، وهو مضاف، والهاء مضاف إليه."},
+
+    {kind:"الإعراب", q:"أعرب [[الطالبُ]] في «أعجبني الطالبُ خُلُقُه».",
+     o:["فاعل مرفوع بالضمة","مفعول به منصوب بالفتحة","بدل مرفوع بالضمة","مبتدأ مؤخر مرفوع"],
+     a:0, why:"«أعجبَ» فعل ماض، والنون للوقاية، والياء ضمير في محل نصب مفعول به، و«الطالبُ» فاعل مرفوع، و«خُلُقُه» بدل منه."},
+
+    {kind:"الإعراب", q:"أعرب [[أسواقَها]] في «زرتُ المدينةَ أسواقَها».",
+     o:["بدل منصوب بالفتحة، وهو مضاف، والهاء في محل جر مضاف إليه",
+        "مفعول به ثانٍ منصوب",
+        "بدل مرفوع بالضمة",
+        "مضاف إليه مجرور"],
+     a:0, why:"«أسواقَها» بدل بعض من كل من «المدينةَ» المفعول به، فيتبعه في النصب، وهو مضاف، والهاء مضاف إليه."},
+
+    {kind:"الإعراب", q:"أعرب [[محمدٌ]] في «جاء عليٌّ ومحمدٌ».",
+     o:["معطوف مرفوع بالضمة","بدل مرفوع بالضمة","فاعل مرفوع بالضمة","مبتدأ مؤخر مرفوع"],
+     a:0, why:"الواو حرف عطف، و«محمدٌ» معطوف على «عليٌّ» المرفوع فاعلًا، فيتبعه في الرفع."},
+
+    {kind:"الإعراب", q:"أعرب [[القمةَ]] في «صعدنا الجبلَ ثم القمةَ».",
+     o:["معطوف منصوب بالفتحة","بدل منصوب بالفتحة","مفعول به ثانٍ منصوب","ظرف مكان منصوب"],
+     a:0, why:"«ثم» حرف عطف، و«القمةَ» معطوف على «الجبلَ» المنصوب على المفعولية، فيتبعه في النصب."},
+
+    /* ---------- حروف العطف ---------- */
+    {kind:"حروف العطف", q:"ما معنى الفاء في «دخل المعلمُ فالتلاميذُ»؟",
+     o:["الترتيب مع التعقيب","الترتيب مع التراخي","مطلق الجمع","الإضراب"],
+     a:0, why:"الفاء تفيد الترتيب مع التعقيب، أي دخول التلاميذ بعد المعلم بلا مهلة."},
+
+    {kind:"حروف العطف", q:"ما معنى «ثم» في «صعدنا الجبلَ ثم القمةَ»؟",
+     o:["الترتيب مع التراخي","الترتيب مع التعقيب","التخيير","الاستدراك"],
+     a:0, why:"«ثم» تفيد الترتيب مع التراخي، أي بين المعطوف والمعطوف عليه مهلة وتراخٍ."},
+
+    {kind:"حروف العطف", q:"ما معنى «بل» في «ما جاء سعيدٌ بل خالدٌ»؟",
+     o:["الإضراب","الاستدراك","التخيير","طلب التعيين"],
+     a:0, why:"«بل» حرف عطف يفيد الإضراب: إبطال الحكم عن المعطوف عليه وإثباته للمعطوف."},
+
+    {kind:"حروف العطف", q:"ما معنى «لكنْ» في «ما نجح خالدٌ لكنْ سعيدٌ»؟",
+     o:["الاستدراك","الإضراب","مطلق الجمع","الغاية"],
+     a:0, why:"«لكنْ» حرف عطف يفيد الاستدراك: نفي الحكم عن الأول وإثباته للثاني."},
+
+    {kind:"حروف العطف", q:"ما معنى «أو» في «سافِرْ بالقطارِ أو السيارةِ»؟",
+     o:["التخيير","الإضراب","الاستدراك","الترتيب مع التعقيب"],
+     a:0, why:"«أو» تفيد التخيير بين أمرين، وقد تفيد الإباحة أو الشك بحسب السياق."},
+
+    {kind:"حروف العطف", q:"ما معنى «أم» في «أمحمدٌ عندك أم عليٌّ؟»؟",
+     o:["طلب التعيين","التخيير","الإضراب","مطلق الجمع"],
+     a:0, why:"«أم» بعد همزة الاستفهام تفيد طلب تعيين أحد الأمرين."},
+
+    {kind:"حروف العطف", q:"ما معنى «حتى» في «أكلتُ السمكةَ حتى رأسَها»؟",
+     o:["الغاية","الإضراب","التخيير","الاستدراك"],
+     a:0, why:"«حتى» حرف عطف يفيد الغاية، والاسم بعدها معطوف منصوب."},
+
+    {kind:"حروف العطف", q:"أي حرف عطف يفيد الإضراب؟",
+     o:["بل","لكنْ","أو","ثم"],
+     a:0, why:"«بل» للإضراب، و«لكنْ» للاستدراك، و«أو» للتخيير أو الإباحة أو الشك، و«ثم» للترتيب مع التراخي."},
+
+    {kind:"حروف العطف", q:"أي حرف عطف يفيد الاستدراك؟",
+     o:["لكنْ","بل","أم","الواو"],
+     a:0, why:"«لكنْ» للاستدراك. و«بل» للإضراب، و«أم» لطلب التعيين، و«الواو» لمطلق الجمع."},
+
+    {kind:"حروف العطف", q:"أي حرف عطف يفيد الترتيب مع التراخي؟",
+     o:["ثم","الفاء","الواو","بل"],
+     a:0, why:"«ثم» للترتيب مع التراخي، و«الفاء» للترتيب مع التعقيب، و«الواو» لمطلق الجمع، و«بل» للإضراب."},
+
+    {kind:"حروف العطف", q:"ما معنى الواو في «جاء عليٌّ ومحمدٌ»؟",
+     o:["مطلق الجمع","الترتيب مع التعقيب","الترتيب مع التراخي","التخيير"],
+     a:0, why:"الواو تفيد مطلق الجمع بين المعطوف والمعطوف عليه، بلا ترتيب ولا تعقيب."},
+
+    /* ---------- صح أم خطأ ---------- */
+    {kind:"صح أم خطأ", q:"الواو تفيد الترتيب مع التعقيب.", o:["صح","خطأ"], a:1,
+     why:"الواو تفيد مطلق الجمع فقط. أما الترتيب مع التعقيب فتفيده الفاء."},
+
+    {kind:"صح أم خطأ", q:"«ثم» تفيد الترتيب مع التراخي.", o:["صح","خطأ"], a:0,
+     why:"هذا هو معنى «ثم» الأصلي: ترتيب مع مهلة وتراخٍ بين المعطوف والمعطوف عليه."},
+
+    {kind:"صح أم خطأ", q:"حروف العطف تشرك المعطوف مع المعطوف عليه في الحكم والإعراب.", o:["صح","خطأ"], a:0,
+     why:"هذا عمل حروف العطف: أن تشرك ما بعدها بما قبلها في الحكم الإعرابي والمعنوي."},
+
+    {kind:"صح أم خطأ", q:"في «ما جاء سعيدٌ بل خالدٌ» كلمة «خالدٌ» بدل مرفوع.", o:["صح","خطأ"], a:1,
+     why:"«بل» حرف عطف، و«خالدٌ» معطوف مرفوع على «سعيدٌ»، وليس بدلًا."}
+  ];
+
+  /* ثبّت ترتيب الاختيارات بشكل عشوائي وثابت لكل سؤال،
+     عشان الإجابة الصح ما تكونش دايمًا أول اختيار */
+  (function shuffleOptions(){
+    QUESTIONS.forEach(function(q, idx){
+      var pairs = q.o.map(function(t, i){ return { t: t, ok: i === q.a }; });
+      var s = idx * 7919 + 104729;
+      function rnd(){ s = (s * 9301 + 49297) % 233280; return s / 233280; }
+      for (var i = pairs.length - 1; i > 0; i--){
+        var j = Math.floor(rnd() * (i + 1));
+        var tmp = pairs[i]; pairs[i] = pairs[j]; pairs[j] = tmp;
+      }
+      q.o = pairs.map(function(p){ return p.t; });
+      for (var k = 0; k < pairs.length; k++){ if (pairs[k].ok){ q.a = k; break; } }
+    });
+  })();
+
+  var el = {
+    qcount: document.getElementById('qcount'),
+    scoreTxt: document.getElementById('scoreTxt'),
+    barOk: document.getElementById('barOk'),
+    barBad: document.getElementById('barBad'),
+    kind: document.getElementById('kind'),
+    qtext: document.getElementById('qtext'),
+    opts: document.getElementById('opts'),
+    explain: document.getElementById('explain'),
+    action: document.getElementById('action'),
+    quiz: document.getElementById('quiz'),
+    result: document.getElementById('result'),
+    circle: document.getElementById('circle'),
+    pct: document.getElementById('pct'),
+    resultTitle: document.getElementById('resultTitle'),
+    resultLine: document.getElementById('resultLine'),
+    wrongbox: document.getElementById('wrongbox'),
+    retryBtn: document.getElementById('retryBtn'),
+    restartBtn: document.getElementById('restartBtn')
+  };
+
+  var order = [], pos = 0, selected = -1, checked = false, correct = 0, answered = 0, wrong = [], mode = 'all';
+
+  function markup(s){
+    return s.replace(/\[\[(.+?)\]\]/g, '<span class="hl">$1</span>');
+  }
+  function plain(s){ return s.replace(/\[\[|\]\]/g, ''); }
+
+  function interleave(list){
+    var buckets = {}, keys = [], i, out = [], k = 0, more = true;
+    for (i = 0; i < list.length; i++){
+      var kk = list[i].kind;
+      if (!buckets[kk]){ buckets[kk] = []; keys.push(kk); }
+      buckets[kk].push(i);
+    }
+    while (more){
+      more = false;
+      for (i = 0; i < keys.length; i++){
+        var b = buckets[keys[i]];
+        if (k < b.length){ out.push(b[k]); more = true; }
+      }
+      k++;
+    }
+    return out;
+  }
+
+  function updateHud(){
+    el.qcount.textContent = 'السؤال ' + ar(Math.min(pos + 1, order.length)) + ' من ' + ar(order.length);
+    el.scoreTxt.innerHTML = '<b>' + ar(correct) + '</b> صح · <b>' + ar(wrong.length) + '</b> غلط';
+    var total = order.length || 1;
+    el.barOk.style.width = (correct / total * 100) + '%';
+    el.barBad.style.width = (wrong.length / total * 100) + '%';
+  }
+
+  function renderQuestion(){
+    var qi = order[pos], q = QUESTIONS[qi];
+    selected = -1; checked = false;
+    el.kind.textContent = q.kind + (mode === 'retry' ? ' · مراجعة' : '');
+    el.qtext.innerHTML = markup(q.q);
+    el.explain.hidden = true;
+    el.explain.className = 'explain';
+    el.explain.innerHTML = '';
+    el.action.textContent = 'تحقّق';
+    el.action.disabled = true;
+    el.opts.innerHTML = '';
+    q.o.forEach(function(text, i){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'opt';
+      b.setAttribute('data-i', String(i));
+      b.innerHTML = '<span class="mark">' + ar(i + 1) + '</span><span class="txt">' + text + '</span>';
+      b.addEventListener('click', function(){ pick(i); });
+      el.opts.appendChild(b);
+    });
+    updateHud();
+    window.scrollTo({top: 0, behavior: 'smooth'});
+  }
+
+  function pick(i){
+    if (checked) return;
+    selected = i;
+    var nodes = el.opts.querySelectorAll('.opt');
+    for (var n = 0; n < nodes.length; n++){
+      nodes[n].classList.toggle('sel', n === i);
+    }
+    el.action.disabled = false;
+  }
+
+  function check(){
+    var qi = order[pos], q = QUESTIONS[qi];
+    checked = true;
+    answered++;
+    var ok = (selected === q.a);
+    if (ok) correct++; else wrong.push(qi);
+    var nodes = el.opts.querySelectorAll('.opt');
+    for (var n = 0; n < nodes.length; n++){
+      nodes[n].classList.add('locked');
+      nodes[n].classList.remove('sel');
+      if (n === q.a){ nodes[n].classList.add('ok'); nodes[n].querySelector('.mark').textContent = '✓'; }
+      if (n === selected && !ok){ nodes[n].classList.add('bad'); nodes[n].querySelector('.mark').textContent = '✗'; }
+    }
+    el.explain.className = 'explain ' + (ok ? 'good' : 'bad');
+    el.explain.innerHTML = '<span class="verdict">' + (ok ? 'صح ✓' : 'غلط ✗') + '</span>' + q.why;
+    el.explain.hidden = false;
+    el.action.textContent = (pos === order.length - 1) ? 'اعرض النتيجة' : 'السؤال التالي';
+    el.action.disabled = false;
+    updateHud();
+  }
+
+  function next(){
+    if (pos === order.length - 1){ showResult(); return; }
+    pos++;
+    renderQuestion();
+  }
+
+  function showResult(){
+    el.quiz.hidden = true;
+    el.result.hidden = false;
+    var total = order.length;
+    var pct = Math.round(correct / total * 100);
+    el.pct.textContent = ar(pct) + '٪';
+    el.circle.style.setProperty('--p', pct);
+    el.resultLine.textContent = ar(correct) + ' صح من ' + ar(total) + (wrong.length ? ' · غلطت في ' + ar(wrong.length) : ' · كلهم صح');
+    var title;
+    if (pct >= 90) title = 'ممتاز، ما شاء الله';
+    else if (pct >= 75) title = 'كويس جدًا، ناقصك شوية';
+    else if (pct >= 50) title = 'مقبول، محتاج تراجع';
+    else title = 'راجع القاعدة تاني';
+    el.resultTitle.textContent = title;
+
+    el.wrongbox.innerHTML = '';
+    if (wrong.length){
+      var h = document.createElement('h3');
+      h.textContent = 'الأسئلة اللي غلطت فيها';
+      el.wrongbox.appendChild(h);
+      wrong.forEach(function(qi){
+        var q = QUESTIONS[qi];
+        var d = document.createElement('div');
+        d.className = 'wq';
+        var html = '<span class="qt">' + markup(q.q) + '</span>';
+        html += '<span class="ca">الإجابة الصحيحة: ' + q.o[q.a] + '</span>';
+        html += '<span class="wy">' + q.why + '</span>';
+        d.innerHTML = html;
+        el.wrongbox.appendChild(d);
+      });
+      el.retryBtn.hidden = false;
+      el.retryBtn.textContent = 'أعد الأسئلة اللي غلطت فيها (' + ar(wrong.length) + ')';
+    } else {
+      el.retryBtn.hidden = true;
+    }
+    window.scrollTo({top: 0, behavior: 'smooth'});
+  }
+
+  function start(list, m){
+    order = list; mode = m; pos = 0; correct = 0; answered = 0; wrong = [];
+    el.result.hidden = true; el.quiz.hidden = false;
+    renderQuestion();
+  }
+
+  el.action.addEventListener('click', function(){
+    if (!checked) check(); else next();
+  });
+
+  el.retryBtn.addEventListener('click', function(){
+    if (!wrong.length) return;
+    start(wrong.slice(), 'retry');
+  });
+
+  el.restartBtn.addEventListener('click', function(){
+    start(interleave(QUESTIONS), 'all');
+  });
+
+  start(interleave(QUESTIONS), 'all');
+})();
+</script>
+</body>
+</html>
