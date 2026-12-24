@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f6b4f">
+<title>النحو — الشرح والتدريبات · تانية بكالوريا</title>
+<style>
+  :root{
+    --bg:#f4efe4; --card:#fffdf8; --ink:#241f18; --muted:#6c6459;
+    --accent:#0f6b4f; --accent2:#e9f4ee; --amber:#b4562a;
+    --ok:#1f7a4d; --okbg:#e6f5ec; --bad:#b3352f; --badbg:#fbeae8;
+    --line:#e3dac8;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  [hidden]{display:none !important}
+  html,body{margin:0;padding:0;overflow-x:hidden}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:"Noto Naskh Arabic","Noto Sans Arabic","Droid Arabic Naskh",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;
+    font-size:19px; line-height:1.95; padding-bottom:40px;
+  }
+  .hero{padding:22px 16px 14px;text-align:center;background:linear-gradient(180deg,#0f6b4f,#0c5a42);color:#fff}
+  .hero h1{margin:0 0 4px;font-size:26px;line-height:1.4}
+  .hero .sub{margin:0;font-size:16px;opacity:.9}
+  .hero .hint{margin:12px auto 0;max-width:640px;font-size:15.5px;line-height:1.8;background:rgba(255,255,255,.12);border-radius:12px;padding:10px 12px}
+  .hud{
+    position:sticky; top:0; z-index:20; background:rgba(244,239,228,.96);
+    border-bottom:1px solid var(--line); padding:8px 14px;
+    display:flex; align-items:center; gap:10px; font-size:16px;
+  }
+  .hud .counts{display:flex;gap:12px;white-space:nowrap}
+  .hud .c-ok{color:var(--ok);font-weight:700}
+  .hud .c-bad{color:var(--bad);font-weight:700}
+  .bar{flex:1;height:9px;background:#e6dfd0;border-radius:99px;overflow:hidden;min-width:60px}
+  .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#1f7a4d,#39a06a);transition:width .25s}
+  main{max-width:760px;margin:0 auto;padding:14px 12px 0}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 15px;margin:0 0 14px;box-shadow:0 1px 2px rgba(36,31,24,.04)}
+  .card h2{margin:0 0 10px;font-size:21px;line-height:1.5;color:var(--accent);border-right:5px solid var(--accent);padding-right:10px}
+  .card h3{margin:16px 0 8px;font-size:18.5px;color:var(--amber)}
+  .card p{margin:0 0 10px}
+  .card ul,.card ol{margin:0 0 10px;padding-inline-start:22px}
+  .card li{margin:0 0 7px}
+  .ex{background:#f8f4e9;border-radius:10px;padding:8px 12px;margin:0 0 8px;border:1px dashed #ded4bf}
+  .ex b{color:var(--amber);font-weight:700}
+  .qaf{background:var(--accent2);border-right:5px solid var(--accent);border-radius:10px;padding:10px 12px;margin:10px 0}
+  .qaf .tagq{display:inline-block;background:var(--accent);color:#fff;font-size:14px;border-radius:8px;padding:1px 9px;margin-left:6px;vertical-align:middle}
+  table{width:100%;border-collapse:collapse;margin:8px 0 12px;font-size:17.5px}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:right;vertical-align:top}
+  th{background:#f1ebdc;font-weight:700}
+  .note{font-size:14.5px;color:var(--muted);line-height:1.7;margin:6px 0 0}
+  .note b{color:var(--amber)}
+  /* questions */
+  .q{border:1.5px solid var(--line);border-radius:14px;padding:12px 12px 14px;margin:12px 0 0;background:#fffefb}
+  .q .qhead{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+  .chip{background:var(--accent);color:#fff;font-size:14px;border-radius:8px;padding:2px 10px;font-weight:700}
+  .chip.self{background:var(--amber)}
+  .qtext{font-weight:700;margin:0 0 6px}
+  .sent{background:#f6f1e5;border-radius:10px;padding:9px 12px;margin:0 0 10px;font-size:19px}
+  .q input[type=text],.q textarea{
+    width:100%;font-family:inherit;font-size:19px;line-height:1.8;color:var(--ink);
+    background:#fff;border:1.5px solid #d9cfba;border-radius:10px;padding:10px 12px;display:block;
+  }
+  .q textarea{min-height:96px;resize:vertical}
+  .q input[type=text]{min-height:50px}
+  .q input:focus,.q textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(15,107,79,.12)}
+  .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}
+  button{font-family:inherit;font-size:17px;border-radius:11px;border:none;padding:11px 18px;min-height:48px;cursor:pointer}
+  .btn{background:var(--accent);color:#fff;font-weight:700}
+  .btn:active{transform:translateY(1px)}
+  .btn.ghost{background:#fff;color:var(--accent);border:1.5px solid var(--accent)}
+  .btn.ok{background:var(--ok);color:#fff;font-weight:700}
+  .btn.bad{background:var(--bad);color:#fff;font-weight:700}
+  .fb{margin-top:10px;border-radius:10px;padding:9px 12px;font-weight:700}
+  .fb.ok{background:var(--okbg);color:var(--ok);border:1px solid #bfe3ce}
+  .fb.bad{background:var(--badbg);color:var(--bad);border:1px solid #f0c8c4}
+  .model{margin-top:10px;background:#f7f2e6;border-right:5px solid var(--accent);border-radius:10px;padding:10px 12px}
+  .model .mlabel{font-size:14.5px;color:var(--accent);font-weight:700;margin-bottom:4px}
+  .model .mtext{white-space:pre-line;font-size:18.5px;line-height:1.95}
+  .mine{background:#f2f4f6;border-right:5px solid #8a97a3;border-radius:10px;padding:10px 12px;margin-top:10px}
+  .mine .mlabel{color:#5c6771}
+  .mine .mtext{white-space:pre-line}
+  .grade{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .done-ok{border-color:#bfe3ce;background:#f6fcf8}
+  .done-bad{border-color:#f0c8c4;background:#fdf7f6}
+  .res{text-align:center;padding:22px 16px}
+  .res h2{border:none;padding:0;text-align:center}
+  .res .big{font-size:52px;font-weight:700;color:var(--accent);line-height:1.2;margin:6px 0}
+  .res .line{font-size:17px;color:var(--muted);margin-bottom:14px}
+  .res .line b{color:var(--ink)}
+  footer{text-align:center;font-size:14px;color:var(--muted);padding:6px 16px 20px}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <h1>النحو — الشرح والتدريبات</h1>
+  <p class="sub">تانية بكالوريا · منصة بصطتهالك</p>
+  <p class="hint">الشرح زي ما هو في الدرس بالحرف. الأسئلة القصيرة: اكتب إجابتك ودوس «تحقّق». أسئلة الإعراب والتحويل: اكتب إجابتك ودوس «شوف الإجابة»، قارن بإجابتك وقيّم نفسك «صح» أو «غلط».</p>
+</header>
+
+<div class="hud">
+  <div class="counts"><span class="c-ok">صح <span id="nOk">٠</span></span><span class="c-bad">غلط <span id="nBad">٠</span></span></div>
+  <div class="bar"><i id="barFill"></i></div>
+  <div id="nTotal" style="white-space:nowrap;color:var(--muted)">٠/١٧</div>
+</div>
+
+<main>
+
+<section class="card">
+  <h2>الجملة الاسمية وأنواع الخبر</h2>
+  <p>الجملة الاسمية: مبتدأ ← خبر.</p>
+  <p>الأصل في المبتدأ: أول الجملة، ويكون مرفوعًا.</p>
+  <p>الخبر: يكون مرفوعًا، ويخبر عن المبتدأ، ونسأل عنه بـ: ماذا؟ أو مَن؟ أو أيه؟</p>
+  <h3>أمثلة</h3>
+  <div class="ex">العلم النافع في حياة الأمم مصباح يبدد عتمة الجهل.</div>
+  <div class="ex">خطوة ثابتة في طريق الحق أنفع من خطوات سريعة بلا هدف.</div>
+  <div class="ex">خير صديق للإنسان ناصح أمين في وقت الشدة.</div>
+  <h3>تأمّل</h3>
+  <p>مبتدأ نكرة + اسم يصفه = نعت.</p>
+  <p>مبتدأ نكرة + اسم يوضحه = مضاف إليه.</p>
+  <h3>أنواع الخبر</h3>
+  <ol>
+    <li><b>مفرد:</b> كلمة واحدة مش ظرف ولا فعل.</li>
+    <li><b>جملة:</b> فعلية: تبدأ بفعل. اسمية: كلمتان أو أكثر وفيها ضمير عائد على المبتدأ.</li>
+    <li><b>شبه جملة:</b> جار ومجرور، ظرف.</li>
+  </ol>
+  <h3>أمثلة</h3>
+  <div class="ex">هؤلاء العلماء المبدعون قادرون على النهوض بفكر الأمة.</div>
+  <div class="ex">العاقل من يتعظ بتجارب غيره ويستفيد من أخطائه.</div>
+  <div class="qaf"><span class="tagq">قاف</span> اسم موصول + جملة لا محل لها من الإعراب.</div>
+</section>
+
+<section class="card">
+  <h2>تركات الجملة الاسمية</h2>
+  <p><b>تعال هنا بقى جمعتلك تركات الجملة الاسمية</b></p>
+  <h3>الجملة المقلوبة</h3>
+  <p class="note">* الكلمة في الصورة غير واضحة، وكتبناها «المقلوبة» لأنها شبه جملة + مبتدأ مؤخر.</p>
+  <p>شبه جملة + مبتدأ مؤخر. عشان توصل للمبتدأ: اسأل بـ: إيه اللي؟ قبل شبه الجملة.</p>
+  <div class="ex">في التأني والرَّوِيَّة سلامة للمرء.</div>
+  <div class="ex">خلف كل نجاح عظيم عزيمة صادقة.</div>
+  <h3>أمثلة</h3>
+  <div class="ex">الصابرون على تقلب الأيام ينالون الأجر العظيم من الله.</div>
+  <div class="ex">الأبطال الصامدون في الدفاع عن الحق سيرتهم عطرة.</div>
+  <div class="ex">السعادة الحقيقية في الرضا بقضاء الله.</div>
+  <div class="ex">مصلحة الوطن وأمنه فوق كل اعتبار.</div>
+  <div class="qaf"><span class="tagq">قاف</span> حرف جر أو ظرف به ضمير عائد على المبتدأ = خبر جملة اسمية.<br>مثال: مصر العريقة فيها كنوز خالدة.</div>
+</section>
+
+<section class="card">
+  <h2>الأفعال الناقصة: كان وأخواتها</h2>
+  <p>كان وأخواتها: <b>ترفع اسمها</b> / <b>تنصب خبرها</b>.</p>
+  <table>
+    <tr><th>أفعال تأتي في</th><th>الأفعال</th></tr>
+    <tr><td>الماضي والمضارع والأمر</td><td>كان – أصبح – أضحى – أمسى – بات – صار – ظل</td></tr>
+    <tr><td>الماضي والمضارع</td><td>ما زال – ما برح – ما فتئ – ما انفك</td></tr>
+    <tr><td>جامدة تلزم الماضي فقط</td><td>ليس – ما دام</td></tr>
+  </table>
+  <div class="qaf"><span class="tagq">قاف</span> ثُمَّ وثُمَّة + خبر شبه جملة مقدم + اسم مبتدأ مؤخر.<br>مثال: ثُمَّ أمل يتجدد في قلوب الصابرين.</div>
+  <div class="qaf"><span class="tagq">قاف</span> وبخاصة + خبر شبه جملة مقدم + اسم مبتدأ مؤخر.<br>مثال: أحب أصدقائي وبخاصة صاحب القلب اللين.</div>
+  <h3>قد يتعدد الخبر</h3>
+  <p>مبتدأ + خبر + خبر + خبر...</p>
+  <div class="ex">المؤمن صادق اللسان، أمين القلب، ثابت العزيمة في الشدائد.</div>
+
+  <h3>تدريب ٣</h3>
+  <p>أدخل على العبارتين التاليتين «كان» أو إحدى أخواتها، وغير ما يلزم:</p>
+  <div data-q="t3-1"></div>
+  <div data-q="t3-2"></div>
+</section>
+
+<section class="card">
+  <h2>تدريب ٤</h2>
+  <p><b>حدد نوع خبر الفعل الناسخ فيما يلي:</b></p>
+  <div data-q="t4-1"></div>
+  <div data-q="t4-2"></div>
+  <div data-q="t4-3"></div>
+  <div data-q="t4-4"></div>
+</section>
+
+<section class="card">
+  <h2>تدريب ٥</h2>
+  <p><b>حدد اسم «كان» وأخواتها وخبرها، وحدد علامة إعراب كل منهما:</b></p>
+  <div data-q="t5-1"></div>
+  <div data-q="t5-2"></div>
+  <div data-q="t5-3"></div>
+  <div data-q="t5-4"></div>
+  <div data-q="t5-5"></div>
+</section>
+
+<section class="card">
+  <h2>كان التامة</h2>
+  <p>كان التامة: <b>ترفع فاعلًا</b> / <b>لا يأتي معها خبر</b>.</p>
+  <div class="ex">لولا التضحية وبذل الغالي ما كان النصر.</div>
+  <div class="ex">أخلص النية لله حين تصبح وحين تمسي.</div>
+  <div class="ex">حافظ على مبادئك الثابتة ما دامت حياتك.</div>
+  <h3>مفارقة</h3>
+  <div class="ex">ما زال أثر الكلمة الطيبة في النفوس.</div>
+  <div class="ex">ما زال أثر الكلمة الطيبة من النفوس.</div>
+</section>
+
+<section class="card">
+  <h2>تعال بقى أقولك على شوية تركات</h2>
+  <p>كان وأخواتها + شبه جملة اسمها مؤخر غالبًا أو مستتر ← خبر مقدم.</p>
+  <p>كان وأخواتها + كلمة منصوبة = خبرها.</p>
+  <div class="ex">كان من الحكمة التريث قبل اتخاذ القرار.</div>
+  <div class="ex">كان واجبًا على كل مثقف الوعي بقضايا أمته وتحديات عصره.</div>
+  <div class="qaf"><span class="tagq">قاف</span> «بـ»: خبر ليس أو كان المنفية + حرف جر زائد + خبر ليس.<br>مثال: ليس المؤمن بذي خلق يشين.</div>
+</section>
+
+<section class="card">
+  <h2>أنواع الخبر مع إن وأخواتها</h2>
+  <p>نفس أنواع خبر المبتدأ: مفرد، جملة، شبه جملة.</p>
+  <div class="ex">علمت أن الصادقين في وعودهم محبوبون.</div>
+  <div class="ex">إن الحرية أثرها عظيم في نهضة الشعوب.</div>
+  <div class="ex">الأيام تمضي سريعًا، لكني أتعجب من غافل يضيع عمره.</div>
+  <div class="qaf"><span class="tagq">قاف</span> إن وأخواتها + ضمير = اسمها.<br>مثال: إن النجاح فوق كل عقبة تصادف المجتهد.</div>
+  <h3>الحروف الناسخة: إن وأخواتها</h3>
+  <p>تنصب اسمها / ترفع خبرها: إنَّ – أنَّ – ليتَ – لعلَّ – كأنَّ – لكنْ.</p>
+
+  <h3>تدريب ٦</h3>
+  <p>أدخل على العبارة حرفًا ناسخًا، وغير ما يلزم:</p>
+  <div data-q="t6-1"></div>
+  <div data-q="t6-2"></div>
+  <div data-q="t6-3"></div>
+  <div data-q="t6-4"></div>
+</section>
+
+<section class="card">
+  <h2>تركات إن وأخواتها</h2>
+  <div class="qaf"><span class="tagq">قاف</span> ل + خبر إن أو اسمها المؤخر = لام مزحلقة (لا تؤثر).<br>مثال: إن العدل لمنتصر مهما طال أمد الظلم.<br>مثال: إن لنا في سيرة الصالحين لعبرًا توقظ القلوب.</div>
+  <p class="note">* كلمة «مزحلقة» غير واضحة في الصورة، والأرجح «المزحلقة».</p>
+  <div class="qaf"><span class="tagq">قاف</span> ليت + ما = يجوز إعمالها.</div>
+  <p><b>فرّق إعرابيًا فيما يلي:</b></p>
+  <div data-q="t7-farq"></div>
+  <div class="qaf"><span class="tagq">قاف</span> إن وأخواتها + ما = تبطل عملها.<br>(قال تعالى) (اعْلَمُوا أَنَّمَا الْحَيَاةُ الدُّنْيَا لَعِبٌ وَلَهْوٌ).<br>مثال: كأنما المصلحون نجوم تهدي السائرين في الظلام.</div>
+</section>
+
+<section class="card">
+  <h2>الجملة الفعلية</h2>
+  <p>تبدأ بـ فعل، وتتكون من: فعل + فاعل.</p>
+  <p><b>الفعل:</b> يدل على زمن (ماض – مضارع – أمر).</p>
+  <p><b>الفاعل:</b> هو من قام بالفعل أو اتصف به، وهو دائمًا مرفوع، ونسأل عنه بـ (مَن الذي / إيه اللي؟) قبل الفعل.</p>
+  <div class="ex">يصل إلى قمم المجد المثابرون.</div>
+  <div class="ex">يفوز بالاحترام من يلتزم بعهوده.</div>
+  <div class="ex">(قال الشاعر) يفوز باللَّذَّاتِ كلُّ مُغامِرٍ وَيَمُوتُ بالحَسَراتِ كلُّ جَبانِ.</div>
+  <div class="qaf"><span class="tagq">قاف</span> فعل مبني للمعلوم + ضمير (توانينا) = في محل رفع فاعل.<br>مثال: احترمتُ العلماء؛ لأنهم أناروا للبشرية طريق المعرفة.</div>
+  <h3>اللازم والمتعدي</h3>
+  <p>لازم: يرفع فاعلًا فقط. متعدٍ: ينصب مفعولًا به أو أكثر.</p>
+  <p><b>يعني إيه مفعول به؟</b> هو اسم منصوب يدل على من وقع عليه الفعل، ويسأل عنه بـ: ماذا فعل الفاعل؟ أو الفاعل عمل إيه؟</p>
+</section>
+
+<section class="card">
+  <h2>الفعل المتعدي لمفعولين</h2>
+  <table>
+    <tr><th>أصلها المبتدأ والخبر</th><th>ليس أصلها المبتدأ والخبر</th></tr>
+    <tr>
+      <td>ظن – حسب – زعم – خال: الشك والرجحان.<br>علم – وجد – رأى: اليقين.<br>جعل – اتخذ: التحويل.</td>
+      <td>أعطى – منح – سأل – كسا – ألبس – وهب – رزق – كفى – منع.</td>
+    </tr>
+  </table>
+  <h3>أمثلة</h3>
+  <div class="ex">تسمو مكانة الإنسان إذا مضى نحو غايته صادقًا.</div>
+  <div class="ex">تحقق الأمة إنجازات عظيمة حين تكرم مبدعيها.</div>
+  <div class="ex">بنى الأجداد للتاريخ صرحًا شامخًا، وقد هذبوا نفوس الناس بالعلم.</div>
+  <div class="ex">علم المصلحون الأمهات صانعات للأجيال.</div>
+  <div class="ex">يجعل العلم الصعاب ميسرة أمام الطامحين.</div>
+  <div class="qaf"><span class="tagq">قاف</span> فعل + ناهيك + مفعول به.<br>مثال: أكرمنا الله بنعمة العقل، فوفقك إلى كل خير، فاشكره على نعمه.</div>
+  <div class="qaf"><span class="tagq">قاف</span> إياك + فعل + مفعول به مقدم.<br>مثال: إياك يقدر الناس.</div>
+</section>
+
+<section class="card">
+  <h2>الفعل المبني للمجهول ونائب الفاعل</h2>
+  <p><b>١) الفعل الماضي:</b> مضمو الأول مكسور ما قبل الآخر: سُمِعَ – فُوجِئَ – أُستُجِيبَ. مكسور الأول بعده مد ياء: قِيلَ – صِينَ – بِيعَ.</p>
+  <p><b>٢) الفعل المضارع:</b> مضمو الأول مفتوح ما قبل الآخر: يُحْفَظُ – يُكَافَأُ – يُعَانُ.</p>
+  <h3>عشان تبني الفعل للمجهول</h3>
+  <p>١ اضبط ← ٢ احذف ← ٣ حول.</p>
+  <div class="ex">هدى الله المؤمنين إلى الخير وأنار بصيرتهم.</div>
+  <div class="ex">يعين المحتاجين ذوو الفضل.</div>
+  <div class="ex">منح الله الإنسان عقلًا يميز به بين الحق والباطل.</div>
+  <div class="ex">رزقك الله العفو والعافية.</div>
+
+  <h3>تدريب ٧</h3>
+  <p><b>١)</b> أدخل على العبارة فعلًا يفيد اليقين:</p>
+  <div data-q="t8-1"></div>
+  <p style="margin-top:14px"><b>٢)</b> رأى + شاهد: تنصب مفعولًا به واحدًا.</p>
+  <div class="ex">رأيت القمر ساطعًا في كبد السماء.</div>
+  <p><b>٣)</b> وجد + عثر على: تنصب مفعولًا به واحدًا.</p>
+  <div class="ex">وجد الباحث دليلًا قاطعًا على صحة نظريته.</div>
+</section>
+
+<section class="card res">
+  <h2>النتيجة النهائية</h2>
+  <div class="big" id="pct">٠٪</div>
+  <div class="line" id="resline">لسه ما جاوبتش على حاجة.</div>
+  <button class="btn ghost" id="restart">إعادة من الأول</button>
+</section>
+
+<footer>الشرح والتدريبات من صور الدرس — منصة بصطتهالك · تانية بكالوريا</footer>
+
+</main>
+
+<script>
+(function(){
+  "use strict";
+
+  var ITEMS = [
+    /* ===== تدريب ٣ ===== */
+    {
+      id:"t3-1", tag:"تدريب ٣ (١)", type:"long",
+      prompt:"أدخل «كان» أو إحدى أخواتها وغير ما يلزم:",
+      sentence:"الساعون إلى المجد صامدون في وجه الشدائد.",
+      model:"كان الساعون إلى المجد صامدين في وجه الشدائد.\n\nاسم «كان»: الساعون، مرفوع وعلامة رفعه الواو لأنه جمع مذكر سالم.\nخبر «كان»: صامدين، منصوب وعلامة نصبه الياء لأنه جمع مذكر سالم."
+    },
+    {
+      id:"t3-2", tag:"تدريب ٣ (٢)", type:"long",
+      prompt:"أدخل «كان» أو إحدى أخواتها وغير ما يلزم:",
+      sentence:"القاضيان العادلان حريصان على إحقاق الحق.",
+      model:"كان القاضيان العادلان حريصين على إحقاق الحق.\n\nاسم «كان»: القاضيان، مرفوع وعلامة رفعه الألف لأنه مثنى.\nخبر «كان»: حريصين، منصوب وعلامة نصبه الياء لأنه مثنى."
+    },
+
+    /* ===== تدريب ٤ ===== */
+    {
+      id:"t4-1", hint:"(الإجابة من: مفرد / جملة فعلية / جملة اسمية / شبه جملة)", tag:"تدريب ٤ (١)", type:"short",
+      prompt:"حدد نوع خبر الفعل الناسخ:",
+      sentence:"ما زال رواد الفكر الحر مدركين خطورة الشائعات على وعي المجتمعات.",
+      accepts:["مفرد","خبر مفرد","كلمة واحدة"],
+      answer:"مفرد",
+      why:"خبر «ما زال» هو «مدركين»، وهو كلمة واحدة ليست ظرفًا ولا فعلًا، فهو خبر مفرد."
+    },
+    {
+      id:"t4-2", hint:"(الإجابة من: مفرد / جملة فعلية / جملة اسمية / شبه جملة)", tag:"تدريب ٤ (٢)", type:"short",
+      prompt:"حدد نوع خبر الفعل الناسخ:",
+      sentence:"ما انفكت المعلمات القديرات يغرسن في نفوس النشء حب الوطن.",
+      accepts:["جملة فعلية","فعلية","جملة فعلية تبدأ بفعل"],
+      answer:"جملة فعلية",
+      why:"خبر «ما انفكت» هو جملة «يغرسن في نفوس النشء حب الوطن»، وهي جملة فعلية تبدأ بفعل، وفيها ضمير عائد على الاسم."
+    },
+    {
+      id:"t4-3", hint:"(الإجابة من: مفرد / جملة فعلية / جملة اسمية / شبه جملة)", tag:"تدريب ٤ (٣)", type:"short",
+      prompt:"حدد نوع خبر الفعل الناسخ:",
+      sentence:"أصبح المبدعون أثرهم باق في ذاكرة التاريخ.",
+      accepts:["جملة اسمية","اسمية","جملة اسمية فيها ضمير"],
+      answer:"جملة اسمية",
+      why:"خبر «أصبح» هو جملة «أثرهم باق»، وهي جملة اسمية من كلمتين وفيها ضمير (هم) عائد على المبتدأ."
+    },
+    {
+      id:"t4-4", hint:"(الإجابة من: مفرد / جملة فعلية / جملة اسمية / شبه جملة)", tag:"تدريب ٤ (٤)", type:"short",
+      prompt:"حدد نوع خبر الفعل الناسخ:",
+      sentence:"صار الفوز الحقيقي لأصحاب العزيمة الصادقة لا لأصحاب الأماني.",
+      accepts:["شبه جملة","شبه جملة جار ومجرور","جار ومجرور","شبه جملة من جار ومجرور"],
+      answer:"شبه جملة",
+      why:"خبر «صار» هو «لأصحاب العزيمة الصادقة»، وهو جار ومجرور، أي خبر شبه جملة."
+    },
+
+    /* ===== تدريب ٥ ===== */
+    {
+      id:"t5-1", tag:"تدريب ٥ (١)", type:"long",
+      prompt:"حدد اسم «كان» وخبرها وعلامة إعراب كل منهما:",
+      sentence:"(قال الشاعر) إذا كان عونُ الله للمرءِ ناصرًا تهيَّأ له من كلِّ صعبٍ مَرَادَةُ.",
+      model:"اسم «كان»: عونُ، مرفوع وعلامة رفعه الضمة الظاهرة.\nخبر «كان»: ناصرًا، منصوب وعلامة نصبه الفتحة الظاهرة.\n(للمرء: جار ومجرور)"
+    },
+    {
+      id:"t5-2", tag:"تدريب ٥ (٢)", type:"long",
+      prompt:"حدد اسم «كان» وأخواتها وخبرها وعلامة إعراب كل منهما:",
+      sentence:"لا يزال صانعو الحضارة متمسكين بأصولهم رغم تغير الأزمة.",
+      model:"اسم «لا يزال»: صانعو، مرفوع وعلامة رفعه الواو لأنه جمع مذكر سالم.\nخبرها: متمسكين، منصوب وعلامة نصبه الياء لأنه جمع مذكر سالم."
+    },
+    {
+      id:"t5-3", tag:"تدريب ٥ (٣)", type:"long",
+      prompt:"حدد اسم «كان» وأخواتها وخبرها وعلامة إعراب كل منهما:",
+      sentence:"ما فتئت الأمهات المخلصات صانعات للأبطال.",
+      model:"اسم «ما فتئت»: الأمهات، مرفوع وعلامة رفعه الضمة الظاهرة، و«المخلصات» نعت مرفوع بالضمة.\nخبرها: صانعات، منصوب وعلامة نصبه الكسرة نيابة عن الفتحة لأنه جمع مؤنث سالم."
+    },
+    {
+      id:"t5-4", tag:"تدريب ٥ (٤)", type:"long",
+      prompt:"حدد اسم «كان» وأخواتها وخبرها وعلامة إعراب كل منهما:",
+      sentence:"صاحب المبدأ الحق أمسى ثابتًا على موقفه وإن اشتدت العواصف.",
+      model:"اسم «أمسى»: صاحب، مرفوع وعلامة رفعه الضمة الظاهرة.\nخبرها: ثابتًا، منصوب وعلامة نصبه الفتحة الظاهرة."
+    },
+    {
+      id:"t5-5", tag:"تدريب ٥ (٥)", type:"long",
+      prompt:"حدد اسم «كان» وأخواتها وخبرها وعلامة إعراب كل منهما:",
+      sentence:"المخلصون في أوطانهم كانوا سباقين إلى البذل حين تشتد الأزمات.",
+      model:"اسم «كان»: واو الجماعة، ضمير متصل مبني في محل رفع اسم «كان».\nخبرها: سباقين، منصوب وعلامة نصبه الياء لأنه جمع مذكر سالم."
+    },
+
+    /* ===== تدريب ٦ ===== */
+    {
+      id:"t6-1", tag:"تدريب ٦ (١)", type:"long",
+      prompt:"أدخل على العبارة حرفًا ناسخًا وغير ما يلزم:",
+      sentence:"المخلصون في عملهم مقدَّرون بين الناس.",
+      model:"إنَّ المخلصين في عملهم مقدَّرون بين الناس.\n\nاسم «إن»: المخلصين، منصوب وعلامة نصبه الياء لأنه جمع مذكر سالم.\nخبرها: مقدَّرون، مرفوع وعلامة رفعه الواو لأنه جمع مذكر سالم."
+    },
+    {
+      id:"t6-2", tag:"تدريب ٦ (٢)", type:"long",
+      prompt:"أدخل على العبارة حرفًا ناسخًا وغير ما يلزم:",
+      sentence:"العالمان الجليلان متفقان على نفع الأمة.",
+      model:"إنَّ العالمين الجليلين متفقان على نفع الأمة.\n\nاسم «إن»: العالمين، منصوب وعلامة نصبه الياء لأنه مثنى، و«الجليلين» نعت منصوب بالياء.\nخبرها: متفقان، مرفوع وعلامة رفعه الألف لأنه مثنى."
+    },
+    {
+      id:"t6-3", tag:"تدريب ٦ (٣)", type:"long",
+      prompt:"أدخل على العبارة حرفًا ناسخًا وغير ما يلزم:",
+      sentence:"أبناؤنا الموهوبون أمل المستقبل المشرق.",
+      model:"إنَّ أبناءنا الموهوبين أملُ المستقبل المشرق.\n\nاسم «إن»: أبناءنا، منصوب وعلامة نصبه الفتحة الظاهرة، و«الموهوبين» نعت منصوب بالياء لأنه جمع مذكر سالم.\nخبرها: أملُ، مرفوع وعلامة رفعه الضمة الظاهرة."
+    },
+    {
+      id:"t6-4", tag:"تدريب ٦ (٤)", type:"long",
+      prompt:"أدخل على العبارة حرفًا ناسخًا وغير ما يلزم:",
+      sentence:"المعلمات الفضليات قدوة حسنة للطلاب.",
+      model:"إنَّ المعلمات الفضليات قدوةٌ حسنة للطلاب.\n\nاسم «إن»: المعلمات، منصوب وعلامة نصبه الكسرة نيابة عن الفتحة لأنه جمع مؤنث سالم، و«الفضليات» نعت منصوب بالكسرة.\nخبرها: قدوة، مرفوع وعلامة رفعه الضمة الظاهرة."
+    },
+
+    /* ===== فرّق إعرابيًا ===== */
+    {
+      id:"t7-farq", tag:"فرّق إعرابيًا", type:"long",
+      prompt:"فرّق إعرابيًا بين الجملتين:",
+      sentence:"ليتما المخلصين لوطنهم مقدَّرون بين الناس.\nليتما المخلصون لوطنهم مقدَّرون بين الناس.",
+      model:"الجملة الأولى: «ما» زائدة، وأُعملت «ليت»: فـ«المخلصين» اسم «ليت» منصوب وعلامة نصبه الياء لأنه جمع مذكر سالم، و«مقدَّرون» خبرها مرفوع وعلامة رفعه الواو.\n\nالجملة الثانية: أُهملت «ليت» فـ«المخلصون» مبتدأ مرفوع وعلامة رفعه الواو، و«مقدَّرون» خبره مرفوع وعلامة رفعه الواو.\n\nالفرق: الأولى إعمال لـ«ليت» فاسمها منصوب، والثانية إهمال لها فما بعدها مبتدأ وخبر."
+    },
+
+    /* ===== تدريب ٧ ===== */
+    {
+      id:"t8-1", tag:"تدريب ٧ (١)", type:"long",
+      prompt:"أدخل على العبارة فعلًا يفيد اليقين:",
+      sentence:"محققو الإنجازات فخورون بجهدهم.",
+      model:"علمتُ محققي الإنجازات فخورين بجهدهم.\n\n«علم» فعل يفيد اليقين، وينصب مفعولين أصلهما المبتدأ والخبر.\nالمفعول الأول: محققي، منصوب وعلامة نصبه الياء لأنه جمع مذكر سالم.\nالمفعول الثاني: فخورين، منصوب وعلامة نصبه الياء لأنه جمع مذكر سالم."
+    }
+  ];
+
+  var TOTAL = ITEMS.length;
+  var STORE = "nahw-quiz-v1";
+
+  /* ---------- أدوات مساعدة ---------- */
+  function arNum(n){
+    return String(n).replace(/[0-9]/g, function(c){
+      return String.fromCharCode(0x0660 + (c.charCodeAt(0) - 48));
+    });
+  }
+
+  function norm(s){
+    if(!s) return "";
+    return s
+      .replace(/[\u064B-\u0652\u0670\u0640\u06D6-\u06ED]/g,"")   /* تشكيل وتطويل */
+      .replace(/[أإآٱ]/g,"ا")
+      .replace(/ى/g,"ي")
+      .replace(/ة/g,"ه")
+      .replace(/ؤ/g,"و")
+      .replace(/ئ/g,"ي")
+      .replace(/[^\u0621-\u064Aa-zA-Z0-9\s]/g," ")               /* علامات الترقيم */
+      .replace(/\s+/g," ")
+      .trim();
+  }
+
+  function lev(a,b){
+    var m=a.length,n=b.length,i,j,prev=[],cur=[];
+    if(!m) return n; if(!n) return m;
+    for(j=0;j<=n;j++) prev[j]=j;
+    for(i=1;i<=m;i++){
+      cur[0]=i;
+      for(j=1;j<=n;j++){
+        cur[j]=Math.min(prev[j]+1, cur[j-1]+1, prev[j-1]+(a.charAt(i-1)===b.charAt(j-1)?0:1));
+      }
+      prev=cur.slice();
+    }
+    return prev[n];
+  }
+
+  function matches(input, accepts){
+    var v = norm(input);
+    if(!v) return false;
+    var v2 = v.replace(/\s+/g,"");
+    for(var k=0;k<accepts.length;k++){
+      var a = norm(accepts[k]), a2 = a.replace(/\s+/g,"");
+      if(v===a || v2===a2) return true;
+      var tol = a2.length<=10 ? 1 : 2;
+      if(lev(v2,a2)<=tol) return true;
+    }
+    return false;
+  }
+
+  /* ---------- حالة ---------- */
+  var state = {};
+  try { var raw = localStorage.getItem(STORE); if(raw) state = JSON.parse(raw)||{}; } catch(e){ state = {}; }
+  function save(){ try{ localStorage.setItem(STORE, JSON.stringify(state)); }catch(e){} }
+  function st(id){ return state[id] || {}; }
+  function setSt(id, patch){
+    var o = state[id] || {};
+    for(var k in patch){ if(Object.prototype.hasOwnProperty.call(patch,k)) o[k]=patch[k]; }
+    state[id]=o; save();
+  }
+
+  /* ---------- رسم الأسئلة ---------- */
+  function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+
+  function buildItem(it){
+    var host = document.querySelector('[data-q="'+it.id+'"]');
+    if(!host) return;
+    var self = it.type === "long";
+    var h = "";
+    h += '<div class="q" id="q-'+it.id+'">';
+    h +=   '<div class="qhead"><span class="chip'+(self?' self':'')+'">'+esc(it.tag)+'</span></div>';
+    h +=   '<div class="qtext">'+esc(it.prompt)+'</div>';
+    if(it.hint){ h += '<div class="note">'+esc(it.hint)+'</div>'; }
+    h +=   '<div class="sent">'+esc(it.sentence).replace(/\n/g,"<br>")+'</div>';
+    if(self){
+      h += '<textarea id="in-'+it.id+'" placeholder="اكتب إجابتك هنا…"></textarea>';
+      h += '<div class="row"><button class="btn" data-act="reveal" data-id="'+it.id+'">شوف الإجابة</button></div>';
+    } else {
+      h += '<input type="text" id="in-'+it.id+'" placeholder="اكتب إجابتك هنا…" autocomplete="off" autocorrect="off" spellcheck="false">';
+      h += '<div class="row"><button class="btn" data-act="check" data-id="'+it.id+'">تحقّق</button></div>';
+    }
+    h +=   '<div class="fb" id="fb-'+it.id+'" hidden></div>';
+    if(self){
+      h += '<div class="mine" id="mine-'+it.id+'" hidden><div class="mlabel">إجابتك</div><div class="mtext"></div></div>';
+      h += '<div class="model" id="mo-'+it.id+'" hidden><div class="mlabel">الإجابة النموذجية</div><div class="mtext">'+esc(it.model)+'</div></div>';
+      h += '<div class="grade" id="gr-'+it.id+'" hidden>';
+      h +=   '<button class="btn ok" data-act="selfok" data-id="'+it.id+'">إجابتي صح</button>';
+      h +=   '<button class="btn bad" data-act="selfbad" data-id="'+it.id+'">إجابتي غلط</button>';
+      h += '</div>';
+    } else {
+      h += '<div class="model" id="mo-'+it.id+'" hidden><div class="mlabel">الإجابة النموذجية</div><div class="mtext">'+esc(it.answer)+'\n'+esc(it.why)+'</div></div>';
+    }
+    h += '</div>';
+    host.innerHTML = h;
+  }
+
+  function paintItem(it){
+    var s = st(it.id);
+    var box = document.getElementById("q-"+it.id);
+    var fb  = document.getElementById("fb-"+it.id);
+    var mo  = document.getElementById("mo-"+it.id);
+    var gr  = document.getElementById("gr-"+it.id);
+    var mine= document.getElementById("mine-"+it.id);
+    var inp = document.getElementById("in-"+it.id);
+    if(!box) return;
+    box.classList.remove("done-ok","done-bad");
+    if(inp && typeof s.val === "string" && inp.value === "") inp.value = s.val;
+
+    if(it.type === "long"){
+      if(s.seen){
+        if(mo) mo.hidden = false;
+        if(mine){
+          mine.hidden = false;
+          mine.querySelector(".mtext").textContent = s.val || "(ما كتبتش حاجة)";
+        }
+        if(gr && !s.grade) gr.hidden = false;
+      }
+      if(s.grade === "ok"){
+        box.classList.add("done-ok");
+        if(fb){ fb.hidden=false; fb.className="fb ok"; fb.textContent="✔ صح"; }
+      } else if(s.grade === "bad"){
+        box.classList.add("done-bad");
+        if(fb){ fb.hidden=false; fb.className="fb bad"; fb.textContent="✘ غلط"; }
+      }
+    } else {
+      if(s.grade === "ok"){
+        box.classList.add("done-ok");
+        if(fb){ fb.hidden=false; fb.className="fb ok"; fb.textContent="✔ صح"; }
+        if(mo) mo.hidden = false;
+      } else if(s.grade === "bad"){
+        box.classList.add("done-bad");
+        if(fb){ fb.hidden=false; fb.className="fb bad"; fb.textContent="✘ غلط"; }
+        if(mo) mo.hidden = false;
+      }
+    }
+  }
+
+  function tally(){
+    var ok=0, bad=0, graded=0;
+    for(var i=0;i<TOTAL;i++){
+      var g = st(ITEMS[i].id).grade;
+      if(g==="ok"){ ok++; graded++; }
+      else if(g==="bad"){ bad++; graded++; }
+    }
+    document.getElementById("nOk").textContent = arNum(ok);
+    document.getElementById("nBad").textContent = arNum(bad);
+    document.getElementById("nTotal").textContent = arNum(graded)+"/"+arNum(TOTAL);
+    document.getElementById("barFill").style.width = (graded/TOTAL*100)+"%";
+
+    var pctEl = document.getElementById("pct");
+    var lineEl = document.getElementById("resline");
+    var pct = graded ? Math.round(ok/TOTAL*100) : 0;
+    pctEl.textContent = arNum(pct)+"٪";
+    if(graded===0){
+      lineEl.innerHTML = "لسه ما جاوبتش على حاجة.";
+    } else if(graded<TOTAL){
+      lineEl.innerHTML = "جاوبت على <b>"+arNum(graded)+"</b> من <b>"+arNum(TOTAL)+"</b> سؤال · صح <b>"+arNum(ok)+"</b> · غلط <b>"+arNum(bad)+"</b>";
+    } else {
+      var msg = pct>=90 ? "ممتاز!" : pct>=75 ? "كويس جدًا، راجع اللي غلط." : pct>=50 ? "محتاج مراجعة للدرس تاني." : "راجع الدرس من الأول وبعدين جرّب تاني.";
+      lineEl.innerHTML = "جاوبت على كل الأسئلة · صح <b>"+arNum(ok)+"</b> · غلط <b>"+arNum(bad)+"</b><br>"+msg;
+    }
+  }
+
+  /* ---------- الأحداث ---------- */
+  document.addEventListener("click", function(ev){
+    var b = ev.target.closest ? ev.target.closest("button[data-act]") : null;
+    if(!b) return;
+    var act = b.getAttribute("data-act"), id = b.getAttribute("data-id");
+    var it = null;
+    for(var i=0;i<ITEMS.length;i++){ if(ITEMS[i].id===id){ it=ITEMS[i]; break; } }
+    if(!it) return;
+    var inp = document.getElementById("in-"+id);
+    var val = inp ? inp.value : "";
+
+    if(act === "check"){
+      setSt(id, {val: val});
+      var ok = matches(val, it.accepts);
+      setSt(id, {grade: ok ? "ok" : "bad"});
+      paintItem(it); tally();
+      if(!ok && inp){ inp.focus(); }
+    } else if(act === "reveal"){
+      setSt(id, {val: val, seen: true});
+      paintItem(it); tally();
+      var mo = document.getElementById("mo-"+id);
+      if(mo) mo.scrollIntoView({block:"center", behavior:"smooth"});
+    } else if(act === "selfok"){
+      setSt(id, {grade:"ok"});
+      paintItem(it); tally();
+    } else if(act === "selfbad"){
+      setSt(id, {grade:"bad"});
+      paintItem(it); tally();
+    }
+  });
+
+  document.addEventListener("input", function(ev){
+    var t = ev.target;
+    if(!t || !t.id || t.id.indexOf("in-")!==0) return;
+    var id = t.id.slice(3);
+    setSt(id, {val: t.value});
+  });
+
+  document.getElementById("restart").addEventListener("click", function(){
+    if(!confirm("تحب تبدأ من الأول وتمسح كل إجاباتك؟")) return;
+    state = {};
+    try{ localStorage.removeItem(STORE); }catch(e){}
+    location.reload();
+  });
+
+  /* ---------- تشغيل ---------- */
+  for(var i=0;i<ITEMS.length;i++){ buildItem(ITEMS[i]); }
+  for(var j=0;j<ITEMS.length;j++){ paintItem(ITEMS[j]); }
+  tally();
+
+  if("serviceWorker" in navigator){
+    window.addEventListener("load", function(){
+      navigator.serviceWorker.register("./sw.js").catch(function(){});
+    });
+  }
+})();
+</script>
+</body>
+</html>
