@@ -86,6 +86,7 @@
   .res{text-align:center;padding:22px 16px}
   .res h2{border:none;padding:0;text-align:center}
   .res .big{font-size:52px;font-weight:700;color:var(--accent);line-height:1.2;margin:6px 0}
+  .res .cap{font-size:14.5px;color:var(--muted);margin:-8px 0 10px}
   .res .line{font-size:17px;color:var(--muted);margin-bottom:14px}
   .res .line b{color:var(--ink)}
   footer{text-align:center;font-size:14px;color:var(--muted);padding:6px 16px 20px}
@@ -135,7 +136,6 @@
   <h2>تركات الجملة الاسمية</h2>
   <p><b>تعال هنا بقى جمعتلك تركات الجملة الاسمية</b></p>
   <h3>الجملة المقلوبة</h3>
-  <p class="note">* الكلمة في الصورة غير واضحة، وكتبناها «المقلوبة» لأنها شبه جملة + مبتدأ مؤخر.</p>
   <p>شبه جملة + مبتدأ مؤخر. عشان توصل للمبتدأ: اسأل بـ: إيه اللي؟ قبل شبه الجملة.</p>
   <div class="ex">في التأني والرَّوِيَّة سلامة للمرء.</div>
   <div class="ex">خلف كل نجاح عظيم عزيمة صادقة.</div>
@@ -228,7 +228,6 @@
 <section class="card">
   <h2>تركات إن وأخواتها</h2>
   <div class="qaf"><span class="tagq">قاف</span> ل + خبر إن أو اسمها المؤخر = لام مزحلقة (لا تؤثر).<br>مثال: إن العدل لمنتصر مهما طال أمد الظلم.<br>مثال: إن لنا في سيرة الصالحين لعبرًا توقظ القلوب.</div>
-  <p class="note">* كلمة «مزحلقة» غير واضحة في الصورة، والأرجح «المزحلقة».</p>
   <div class="qaf"><span class="tagq">قاف</span> ليت + ما = يجوز إعمالها.</div>
   <p><b>فرّق إعرابيًا فيما يلي:</b></p>
   <div data-q="t7-farq"></div>
@@ -291,6 +290,7 @@
 <section class="card res">
   <h2>النتيجة النهائية</h2>
   <div class="big" id="pct">٠٪</div>
+  <div class="cap" id="cap" hidden>النسبة محسوبة على اللي جاوبت عليه</div>
   <div class="line" id="resline">لسه ما جاوبتش على حاجة.</div>
   <button class="btn ghost" id="restart">إعادة من الأول</button>
 </section>
@@ -579,8 +579,10 @@
 
     var pctEl = document.getElementById("pct");
     var lineEl = document.getElementById("resline");
-    var pct = graded ? Math.round(ok/TOTAL*100) : 0;
+    var pct = graded ? Math.round(ok/graded*100) : 0;
     pctEl.textContent = arNum(pct)+"٪";
+    var capEl = document.getElementById("cap");
+    if(capEl) capEl.hidden = !(graded>0 && graded<TOTAL);
     if(graded===0){
       lineEl.innerHTML = "لسه ما جاوبتش على حاجة.";
     } else if(graded<TOTAL){
