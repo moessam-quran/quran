@@ -246,7 +246,7 @@ function updateNow(){
   elNowSura.textContent = s.name + ' · ' + reciterObj().name;
   if (!queue.length){ elNowPos.textContent = '—'; return; }
   elNowPos.textContent = 'الآية ' + (qi + 1) + ' من ' + queue.length;
-  elNowAyah.textContent = 'آية ' + queue[qi];
+  elNowAyah.textContent = 'رقم الآية في السورة: ' + queue[qi];
   elTrack.style.width = ((qi + 1) / queue.length * 100) + '%';
   [...elRows.children].forEach((r, i) => r.classList.toggle('cur', i === qi));
 }
