@@ -422,10 +422,22 @@ elSurah.addEventListener('change', () => {
   renderRows();
 });
 
+let inputTimer = null;
 [elFrom, elTo].forEach(el => {
-  el.addEventListener('change', () => { stopAll(); rebuild(); });
-  el.addEventListener('blur', () => { stopAll(); rebuild(); });
+  const apply = () => { stopAll(); rebuild(); };
+  el.addEventListener('change', apply);
+  el.addEventListener('blur', apply);
+  el.addEventListener('input', () => {
+    clearTimeout(inputTimer);
+    inputTimer = setTimeout(apply, 400);
+  });
 });
+
+/* if the range inputs moved since the queue was built, rebuild before doing anything */
+function syncRange(){
+  const {from, to} = clampRange();
+  if (!queue.length || queue[0] !== from || queue[queue.length - 1] !== to) rebuild();
+}
 
 elReciter.addEventListener('change', () => {
   stopAll();
@@ -446,6 +458,7 @@ elPlay.addEventListener('click', () => {
     elHint.classList.remove('err');
     return;
   }
+  syncRange();
   if (!queue.length) return;
   playCurrent();
 });
@@ -476,7 +489,9 @@ elNext.addEventListener('click', () => {
 elRows.addEventListener('click', e => {
   const btn = e.target.closest('button[data-act]');
   if (!btn) return;
+  syncRange();
   const i = parseInt(btn.dataset.i, 10);
+  if (!(i >= 0 && i < queue.length)) return;
   if (btn.dataset.act === 'play'){
     loadToken++;
     qi = i; rep = 0;
@@ -487,7 +502,7 @@ elRows.addEventListener('click', e => {
   }
 });
 
-elDlAll.addEventListener('click', downloadRange);
+elDlAll.addEventListener('click', () => { syncRange(); downloadRange(); });
 
 /* expose a tiny handle so the page can be checked from outside */
 window.ayatState = () => ({
